@@ -163,13 +163,10 @@ flowchart LR
 
 ### 🧑‍⚖️ The reviewer desk
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="media/rev_queue.png" alt="Review queue"><br><b>Queue</b></td>
-<td align="center" width="33%"><img src="media/rev_case.png" alt="Case summary"><br><b>Case summary</b></td>
-<td align="center" width="33%"><img src="media/rev_decide.png" alt="Decision"><br><b>Decision</b></td>
-</tr>
-</table>
+<div align="center">
+<img src="media/reviewer.gif" width="100%" alt="The reviewer desk on a laptop: queue, case summary, then the decision">
+<br><b>Queue → Case summary → Decision</b>
+</div>
 
 <sub>All screens use demo data.</sub>
 
