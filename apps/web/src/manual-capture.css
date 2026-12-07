@@ -1,0 +1,19 @@
+.aw2 .manual-controls { position: absolute; z-index: 15; bottom: 0; left: 0; right: 0; display: grid; gap: 10px; padding: 18px 20px max(20px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, #101a29ed 20%); color: #fff; }
+.manual-controls p { margin: 6px 0; font-size: 14px; line-height: 1.5; text-align: center; }
+.manual-controls small { color: #ffd77b; text-align: center; font-size: 11px; }
+.manual-elapsed { text-align: center; color: #ff929a; font-size: 13px; font-variant-numeric: tabular-nums; }
+.aw2 button.manual-primary, .aw2 button.manual-pass { all: unset; box-sizing: border-box; display: block; min-height: 48px; padding: 12px 18px; border-radius: 16px; text-align: center; font-size: 15px; font-weight: 600; cursor: pointer; color: #fff; background: #3d70e8; }
+.aw2 button.manual-primary.recording { background: #c43b4b; }
+.aw2 button.manual-pass { background: #ffffff18; border: 1px solid #ffffff30; }
+.aw2 button.manual-primary:disabled, .aw2 button.manual-pass:disabled { opacity: .5; cursor: default; }
+.aw2 button.manual-primary:focus-visible, .aw2 button.manual-pass:focus-visible { outline: 2px solid #a8c7fa; outline-offset: 3px; }
+.aw2 .manual-review { position: absolute; inset: 60px 0 0; z-index: 20; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px 20px max(20px, env(safe-area-inset-bottom)); background: #111e30; color: #fff; }
+.manual-review h2 { margin: 0; color: #fff; font-size: 22px; }
+.manual-review p { font-size: 14px; line-height: 1.5; margin: 0; }
+.manual-review [role=alert] { color: #ffd28d; }
+.aw2 .manual-review video { position: static; width: 100%; height: auto; max-height: 45dvh; min-height: 150px; object-fit: contain; border-radius: 18px; background: #080f19; }
+.aw2:has(.manual-controls) .aw-stack { top: 78px !important; bottom: auto; pointer-events: none; }
+.aw2:has(.manual-controls) .aw-stack .aw-link { pointer-events: auto; }
+@media (orientation: landscape) and (max-height: 540px) { .aw2 .manual-controls { left: auto; width: 40%; padding: 10px; border-radius: 18px 0 0; background: #101a29d9; } .manual-controls p { font-size: 12px; } .aw2 .manual-review { inset: 55px 0 0; } }
+.aw2 .evidence-live { color: #91dfb5; font-size: 11px; line-height: 1.4; font-weight: 500; }
+.aw2 .aw-title .evidence-live { display: block; margin-bottom: 3px; }

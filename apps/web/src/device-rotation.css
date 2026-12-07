@@ -1,0 +1,37 @@
+/* Camera-style: buttons turn in place when the phone is turned; the picture and layout stay. Uses the separate `rotate` property so existing transforms keep working. */
+.focus-assist { --fa-rot: 0deg; }
+.focus-assist[data-rot="90"] { --fa-rot: 90deg; } .focus-assist[data-rot="-90"] { --fa-rot: -90deg; } .focus-assist[data-rot="180"] { --fa-rot: 180deg; }
+.focus-assist .fa-close, .focus-assist .fa-voice, .focus-assist .fa-options summary, .focus-assist .fa-shutter, .focus-assist .cp-strip li, .focus-assist .cp-locator, .focus-assist .cp-count {
+  rotate: var(--fa-rot); transition: rotate .28s cubic-bezier(.3,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) { .focus-assist .fa-close, .focus-assist .fa-voice, .focus-assist .fa-options summary, .focus-assist .fa-shutter, .focus-assist .cp-strip li, .focus-assist .cp-locator, .focus-assist .cp-count { transition: none; } }
+
+/* The camera is landscape-only: an upright phone sees this until it is turned. */
+.focus-assist .fa-rotate-wall { position:absolute; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:32px; text-align:center; color:#fff; background:#090c18; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.focus-assist .fa-rotate-wall h2 { margin:0; font-size:22px; font-weight:650; }
+.focus-assist .fa-rotate-wall p { margin:0; max-width:300px; font-size:14px; line-height:1.4; color:#c9d1e6; }
+.focus-assist .fa-rotate-wall svg { color:#7aa2ff; }
+.focus-assist .fa-rotate-wall button { margin-top:10px; background:none; border:0; color:#aab6d3; font-size:14px; text-decoration:underline; padding:10px 14px; }
+@media (prefers-reduced-motion: no-preference) { .focus-assist .fa-rotate-wall svg { animation:fa-wall-turn 2.6s ease-in-out infinite; } }
+@keyframes fa-wall-turn { 0%,25% { transform:rotate(0); } 60%,100% { transform:rotate(-90deg); } }
+
+/* Landscape: the Options menu opens to the left of the right-hand rail so it never sits over the shutter. */
+@media (orientation:landscape) {
+  .focus-assist.fa-landscape-camera .fa-options > div { position:fixed; top:max(60px, calc(env(safe-area-inset-top) + 52px)); right:calc(var(--camera-right) + 12px); left:auto; bottom:auto; width:min(230px, calc(100vw - var(--camera-left) - var(--camera-right) - 32px)); max-height:calc(100vh - 80px); overflow:auto; z-index:70; }
+}
+
+/* Turning the phone: no sliding or spinning while the layout settles, and the rotate screen fades out instead of cutting away. */
+.focus-assist.fa-orienting, .focus-assist.fa-orienting * { transition:none !important; animation-duration:0s !important; }
+.focus-assist .fa-rotate-wall { transition:opacity .26s ease; }
+.focus-assist .fa-rotate-wall.leaving { opacity:0; pointer-events:none; }
+.focus-assist.fa-orienting .fa-rotate-wall { transition:opacity .26s ease !important; }
+
+/* After a photo: look at it, then Save or Retake (the buttons sit on the photo). The photo is a background set to "contain": it can never be stretched or squeezed. */
+.focus-assist .fa-review { position:absolute; top:0; bottom:0; left:var(--camera-left, 0px); right:var(--camera-right, 0px); z-index:22; background:#05070d; }
+.focus-assist .fa-review-photo { position:absolute; inset:0; background-color:#05070d; background-position:center; background-repeat:no-repeat; background-size:contain; }
+.focus-assist .fa-review-bar { position:absolute; left:0; right:0; bottom:0; display:flex; gap:12px; justify-content:center; padding:28px 14px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, #05070dcc, #05070d00); }
+.focus-assist .fa-review-bar button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; min-width:140px; padding:0 22px; border:0; border-radius:999px; font-size:16px; font-weight:650; color:#fff; }
+.focus-assist .fa-review-retake { background:#232c44e6; } .focus-assist .fa-review-save { background:#3a63f0; }
+
+/* Portrait: the saved-photo review uses the whole screen. The side rails exist only in landscape, so leaving their widths here squeezed the photo into a narrow column. */
+@media (orientation: portrait) { .focus-assist .fa-review { left: 0; right: 0; } }

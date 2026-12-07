@@ -1,0 +1,171 @@
+/* Inspection report after the swipe. Same top-bar surface, ink and blue as the rest of the app; light and dark. */
+.ir { --ir-surface: #f8fafd; --ir-hair: #e3e9f1; --ir-ink: #1f2937; --ir-muted: #6e6e73; --ir-card: #fff; --ir-body: #eef1f6; --ir-blue: #3a63f0; --ir-plate: #12a36a;
+  --sev-low: #6b7ff0; --sev-medium: #f0a31f; --sev-high: #e5483f; display: grid; margin-top: 14px; border-radius: 22px; overflow: hidden; background: var(--ir-card); border: 1px solid var(--ir-hair); color: var(--ir-ink); text-align: left; }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .ir { --ir-surface: #111318; --ir-hair: #262d38; --ir-ink: #e8eef9; --ir-muted: #9aa6b8; --ir-card: #1a1f28; --ir-body: #262e3a; --ir-blue: #7aa2ff; --ir-plate: #4be0a0; --sev-low: #8a9bff; --sev-medium: #f5b94a; --sev-high: #f0695f; } }
+.ir { --dm-body: var(--ir-body); --dm-line: var(--ir-hair); --dm-muted: var(--ir-muted); --dm-ink: var(--ir-ink); --dm-card: var(--ir-card); --dm-glass: #d9dfe9; }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .ir { --dm-glass: #2f3744; } }
+.ir-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; height: 56px; padding: 0 12px; background: var(--ir-surface); border-bottom: 1px solid var(--ir-hair); }
+.ir-bar b { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ir-ink); }
+.ir .ir-back { width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #fff; border: 1px solid #dfe6f0; color: #2a4a86; box-shadow: 0 1px 2px rgba(23, 43, 77, .06), 0 4px 10px rgba(23, 43, 77, .05); }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .ir .ir-back { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #d6e4ff; box-shadow: none; } }
+.ir-tabs { display: flex; gap: 2px; overflow-x: auto; padding: 0 8px; background: var(--ir-surface); border-bottom: 1px solid var(--ir-hair); }
+.ir .ir-tabs button { position: relative; flex: 1; min-width: 78px; min-height: 46px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--ir-muted); font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ir .ir-tabs button.on { color: var(--ir-blue); }
+.ir .ir-tabs button.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--ir-blue); }
+.ir-body { display: grid; gap: 12px; padding: 16px 14px 8px; align-content: start; min-height: 360px; }
+.ir-h { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+.ir-lead { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ir-muted); } .ir-lead b { color: var(--ir-ink); }
+.ir-hint { margin: 0; text-align: center; font-size: 12.5px; line-height: 1.45; color: var(--ir-muted); }
+.ir-vehicle { display: grid; justify-items: center; gap: 2px; text-align: center; } .ir-vehicle span { font-size: 15px; color: var(--ir-muted); } .ir-vehicle b { font-size: 24px; letter-spacing: .02em; color: var(--ir-plate); }
+.ir-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ir-tiles div { padding: 10px 6px; border-radius: 14px; background: var(--ir-body); text-align: center; } .ir-tiles b { display: block; font-size: 22px; } .ir-tiles span { font-size: 11.5px; color: var(--ir-muted); }
+.ir-mapcard { position: relative; display: grid; justify-items: center; gap: 8px; padding: 14px; border-radius: 18px; background: var(--ir-body); }
+.ir-mapcard .dm-map { width: min(250px, 72%); height: auto; }
+.ir-tip { justify-self: start; padding: 8px 12px; border-radius: 10px; background: var(--ir-card); box-shadow: 0 4px 14px rgba(20, 30, 60, .14); } .ir-tip b { display: block; font-size: 14.5px; } .ir-tip span { font-size: 12.5px; color: var(--ir-muted); }
+.ir-foot { margin: 0; text-align: center; font-size: 12.5px; color: var(--ir-muted); }
+.ir-group h3 { margin: 6px 0 8px; display: flex; align-items: baseline; justify-content: space-between; font-size: 16px; font-weight: 650; } .ir-group h3 small { font-size: 12.5px; font-weight: 500; color: var(--ir-muted); }
+.ir-row { display: grid; grid-template-columns: 62px 1fr auto auto; gap: 8px; align-items: center; padding: 8px; margin-bottom: 8px; border-radius: 16px; background: var(--ir-card); border: 1px solid var(--ir-hair); }
+.ir-row .rv-photo { border-radius: 10px; } .ir-row b { display: block; font-size: 15px; font-weight: 600; } .ir-row span { font-size: 12.5px; color: var(--ir-muted); }
+.ir .ir-expand { width: 30px; height: 30px; min-height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ir-muted); display: grid; place-items: center; cursor: pointer; }
+.ir-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ir-muted); } .ir-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ir-legend i { width: 10px; height: 10px; border-radius: 50%; } .ir-legend .sev-low { background: var(--sev-low); } .ir-legend .sev-medium { background: var(--sev-medium); } .ir-legend .sev-high { background: var(--sev-high); }
+.ir-pattern { display: grid; gap: 10px; }
+.ir-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ir-bars li { display: grid; grid-template-columns: 78px 1fr 22px; gap: 10px; align-items: center; font-size: 13px; }
+.ir-bars i { height: 8px; border-radius: 8px; background: var(--ir-body); overflow: hidden; } .ir-bars u { display: block; height: 100%; border-radius: 8px; background: var(--ir-blue); text-decoration: none; } .ir-bars em { font-style: normal; text-align: right; color: var(--ir-muted); }
+.ir-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ir-chips span { padding: 4px 11px; border-radius: 999px; background: var(--ir-body); font-size: 12.5px; font-weight: 600; }
+.ir-chips .sev-low { background: var(--sev-low); color: #0d1020; } .ir-chips .sev-medium { background: var(--sev-medium); color: #2b1d00; } .ir-chips .sev-high { background: var(--sev-high); color: #1d0705; }
+.ir-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .ir-notes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 12px; border-radius: 14px; background: var(--ir-body); font-size: 14px; line-height: 1.45; } .ir-notes li svg { color: var(--ir-blue); margin-top: 2px; } .ir-notes li.warn svg { color: var(--sev-medium); }
+.ir-foot-nav { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; padding: 12px 14px 16px; }
+.ir .ir-foot-nav button { min-height: 50px; border-radius: 14px; font-size: 16px; font-weight: 650; cursor: pointer; }
+.ir .ir-ghost { background: var(--ir-body); border: 0; color: var(--ir-muted); } .ir .ir-next { border: 0; color: #fff; background: linear-gradient(145deg, #5b9bff 0%, #3a63f0 100%); box-shadow: 0 6px 16px rgba(58, 99, 240, .3); }
+.ir .ir-foot-nav button:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.ir-viewer { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 18px; background: rgba(8, 10, 16, .78); }
+.ir-viewer > div { position: relative; width: min(520px, 100%); display: grid; gap: 10px; padding: 12px; border-radius: 20px; background: var(--ir-card, #1a1f28); color: var(--ir-ink, #e8eef9); }
+.ir-viewer .dm-tags { position: absolute; top: 22px; left: 22px; } .ir-viewer p { margin: 0; text-align: center; font-size: 14px; opacity: .8; }
+.ir-viewer button { min-height: 44px; border: 0; border-radius: 12px; background: #3a63f0; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+/* map: dots on parts with damage, and the picked part */
+.dm-dot { cursor: pointer; outline: none; } .dm-dot-core { fill: #1fd37e; stroke: #fff; stroke-width: 2; } .dm-dot-ring { fill: rgba(31, 211, 126, .22); } .dm-dot.picked .dm-dot-ring { fill: rgba(31, 211, 126, .42); stroke: #1fd37e; stroke-width: 1.5; }
+.dm-dot:focus-visible .dm-dot-ring { stroke: #7aa2ff; stroke-width: 2; } .dm-zone.picked { stroke: var(--ir-blue, #3a63f0); stroke-width: 2.5; }
+@media (prefers-reduced-motion: no-preference) { .dm-dot-ring { transition: fill .2s ease; } }
+.ir-mapcard { --dm-body: var(--ir-card); }
+.ir-row .rv-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; box-shadow: 0 0 6px rgba(255, 80, 60, .7); }
+
+/* Overview: a deep indigo blueprint card with a faint car; the picked part is named in a white card at the top left */
+.ir-blueprint { position: relative; border-radius: 24px; overflow: hidden; background: linear-gradient(165deg, #3b3cae 0%, #2c2fa3 45%, #25278f 100%); box-shadow: 0 16px 34px -16px rgba(44, 47, 163, .55); }
+.bp { position: relative; padding: 18px 10px 14px; } .bp svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bp-body { fill: rgba(255, 255, 255, .12); stroke: rgba(255, 255, 255, .92); stroke-width: 1.7; stroke-linejoin: round; }
+.bp-glass { fill: rgba(255, 255, 255, .22); stroke: rgba(255, 255, 255, .85); stroke-width: 1.3; stroke-linejoin: round; }
+.bp-roof { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .85); stroke-width: 1.3; }
+.bp-tire { fill: #1b1d6b; stroke: #1b1d6b; stroke-width: 3; stroke-linejoin: round; }
+.bp-mirror { fill: rgba(255, 255, 255, .14); stroke: rgba(255, 255, 255, .85); stroke-width: 1.2; stroke-linejoin: round; }
+.bp-light { fill: rgba(255, 255, 255, .9); stroke: none; } .bp-tail { fill: #ff8a80; stroke: none; }
+.bp-fine { fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.bp-zone path { fill: transparent; stroke: transparent; transition: fill .25s ease, stroke .25s ease; pointer-events: none; }
+.bp-zone.picked path { fill: rgba(82, 217, 143, .28); stroke: #52d98f; stroke-width: 1.8; stroke-linejoin: round; }
+.bp-dot { cursor: pointer; outline: none; } .bp-hit { fill: transparent; }
+.bp-core { fill: #52d98f; opacity: .92; } .bp-dot.picked .bp-core { opacity: 1; stroke: #fff; stroke-width: 1.6; }
+.bp-pulse { fill: rgba(82, 217, 143, .45); transform-box: fill-box; transform-origin: center; } .bp-dot:focus-visible .bp-core { stroke: #fff; stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) { .bp-pulse { animation: bp-pulse 2.4s ease-out infinite; } .bp-tip { animation: bp-tip .28s ease; } }
+@keyframes bp-pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.3); opacity: 0; } } @keyframes bp-tip { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.bp-tip { position: absolute; z-index: 2; left: 5%; top: 5%; padding: 9px 14px; border-radius: 10px; background: #fff; color: #1f2937; box-shadow: 0 8px 22px rgba(10, 12, 70, .35); pointer-events: none; }
+.bp-tip b { display: block; font-size: 15px; font-weight: 650; letter-spacing: -.01em; } .bp-tip span { font-size: 13px; color: #6e6e73; }
+.ir-bp-empty { margin: 0; padding: 0 16px 16px; text-align: center; font-size: 13px; color: rgba(255, 255, 255, .85); }
+.ir-parts { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; }
+.ir .ir-parts button { flex: none; min-height: 38px; padding: 0 8px 0 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid var(--ir-hair); background: var(--ir-card); color: var(--ir-ink); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.ir .ir-parts button em { min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 999px; background: var(--ir-body); font-style: normal; font-size: 12px; }
+.ir .ir-parts button.on { background: var(--ir-blue); border-color: var(--ir-blue); color: #fff; } .ir .ir-parts button.on em { background: rgba(255, 255, 255, .25); }
+
+/* The report is the page: no heading above it, no card around it, full width under the top of the screen. */
+.as-page.rv-reporting { padding: 0 0 calc(24px + env(safe-area-inset-bottom)); }
+.rv-reporting .rv { max-width: 560px; padding-bottom: 24px; }
+.rv-reporting .rv > :not(.ir) { margin-left: 18px; margin-right: 18px; }
+.rv-reporting .ir { margin-top: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.rv-reporting .ir-bar { padding-top: max(0px, env(safe-area-inset-top)); height: calc(56px + env(safe-area-inset-top)); }
+.rv-reporting .ir-foot-nav { padding-bottom: 8px; }
+
+/* clearer Overview: orientation words, numbered dots, and a plain list of what was found */
+.bp-label text { fill: rgba(255, 255, 255, .72); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-anchor: middle; dominant-baseline: middle; }
+.bp-num { fill: #0b3a22; font-size: 11px; font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.bp-core { opacity: 1; } .bp-dot.picked .bp-core { stroke: #fff; stroke-width: 2.2; }
+.ir-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ir .ir-found button { width: 100%; min-height: 58px; padding: 8px 12px; display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; text-align: left; border-radius: 16px; border: 1.5px solid var(--ir-hair); background: var(--ir-card); color: var(--ir-ink); cursor: pointer; }
+.ir .ir-found button.on { border-color: var(--ir-blue); box-shadow: 0 0 0 3px rgba(58, 99, 240, .14); }
+.ir-found .num { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #52d98f; color: #0b3a22; font-size: 15px; font-weight: 800; }
+.ir-found .what b { display: block; font-size: 15.5px; font-weight: 650; } .ir-found .what small { font-size: 13px; color: var(--ir-muted); }
+
+/* Reference report: indigo app bar and tabs over an uncluttered white document. */
+.ir { --ir-blue:#302a91; --ir-plate:#06e47a; --ir-card:#fff; --ir-ink:#181820; --ir-muted:#85858e; --sev-low:#7770de; --sev-medium:#b77911; --sev-high:#ef3b24; border:0; border-radius:0; background:white; margin-top:0; }
+.ir .ir-bar { min-height:70px; height:auto; padding:12px 14px; background:#302a91; border:0; color:#fff; }
+.ir .ir-bar b { font-size:21px; font-weight:600; color:#fff; }
+.ir .ir-back { width:44px; height:44px; min-height:44px; border:0; background:none; color:#fff; box-shadow:none; }
+.ir .ir-tabs { padding:0; gap:0; background:#302a91; border:0; scrollbar-width:none; }
+.ir .ir-tabs button { min-width:82px; min-height:52px; padding:0 12px; color:#bbb6ed; font-size:14px; font-weight:500; }
+.ir .ir-tabs button.on { color:#fff; font-weight:650; }
+.ir .ir-tabs button.on::after { left:0; right:0; height:3px; border-radius:0; background:#fff; }
+.ir .ir-body { padding:26px 22px 16px; gap:24px; background:white; }
+.ir .ir-h { font-size:24px; line-height:1.25; font-weight:650; letter-spacing:-.025em; }
+.ir .ir-lead { font-size:16px; line-height:1.55; color:#83838c; }
+.ir .ir-group h3 { display:grid; gap:10px; font-size:20px; margin:6px 0 20px; }
+.ir .ir-group h3 small { font-size:15px; color:#909098; }
+.ir .ir-group { margin-bottom:14px; }
+.ir .ir-row { grid-template-columns:68px 1fr 44px; padding:0; margin-bottom:22px; border:0; border-radius:0; gap:16px; }
+.ir .ir-row .rv-photo { width:68px; height:68px; border-radius:6px; overflow:hidden; }
+.ir .ir-row .rv-photo img { width:100%; height:100%; object-fit:contain; }
+.ir .ir-row b { font-size:16px; font-weight:500; }
+.ir .ir-row span { font-size:11px; }
+.ir .ir-row > .dm-pill { display:none; }
+.ir .ir-expand { width:44px; height:44px; min-height:44px; color:#34343c; }
+.ir .ir-legend { flex-wrap:wrap; gap:12px; font-size:12px; }
+.ir .ir-mapcard { background:white; padding:8px 0; border-radius:0; }
+.ir .ir-mapcard .dm-map { width:100%; max-width:370px; }
+.ir .dm-map-blueprint .dm-zone { fill:none; stroke:#716bc0; stroke-width:1; }
+.ir .dm-map-blueprint .dm-glass { fill:none; stroke:#716bc0; stroke-width:1; opacity:.65; }
+.ir .dm-map-blueprint .dm-wheel { fill:none; stroke:#716bc0; opacity:.65; }
+.ir .dm-map-blueprint .dm-zone.picked { fill:#ffffff08; stroke:#bcb7ef; stroke-width:1.3; }
+.ir .dm-map-pattern .dm-zone { fill:#fafafa; stroke:#e8e8ed; stroke-width:1; }
+.ir .dm-map-pattern .dm-wheel { fill:none; stroke:#e8e8ed; opacity:1; }
+.ir .dm-map-pattern .dm-glass { fill:#f2f2f4; stroke:#e8e8ed; stroke-width:1; }
+.ir .dm-map-pattern .dm-zone.sev-low { fill:var(--sev-low); stroke:var(--sev-low); }
+.ir .dm-map-pattern .dm-zone.sev-medium { fill:var(--sev-medium); stroke:var(--sev-medium); }
+.ir .dm-map-pattern .dm-zone.sev-high { fill:var(--sev-high); stroke:var(--sev-high); }
+.ir .ir-foot-nav { border-top:1px solid #f1f1f5; padding:14px 22px 20px; }
+.ir .ir-next { background:#302a91; box-shadow:none; }
+.ir .ir-foot-nav button { border-radius:8px; min-height:46px; font-size:14px; }
+.ir.ir-tab-overview { background:#302a91; }
+.ir.ir-tab-overview .ir-body { padding-top:20px; background:#302a91; color:white; gap:22px; }
+.ir.ir-tab-overview .ir-vehicle { gap:9px; }
+.ir.ir-tab-overview .ir-vehicle span { color:white; font-size:18px; }
+.ir.ir-tab-overview .ir-vehicle b { color:#18ec83; font-size:26px; font-weight:650; }
+.ir.ir-tab-overview .ir-tiles { display:flex; justify-content:center; gap:18px; order:3; }
+.ir.ir-tab-overview .ir-tiles div { padding:0; border-radius:0; background:none; }
+.ir.ir-tab-overview .ir-tiles b { font-size:18px; }
+.ir.ir-tab-overview .ir-tiles span { color:#d0cdf4; font-size:10px; }
+.ir.ir-tab-overview .ir-overview-map { background:none; min-height:430px; padding-top:48px; }
+.ir.ir-tab-overview .ir-tip { position:absolute; z-index:1; top:8px; left:0; min-width:170px; padding:12px 15px; color:#20202a; border-radius:5px; background:#fff; box-shadow:0 4px 12px #17124933; }
+.ir.ir-tab-overview .ir-tip b { font-size:15px; margin-bottom:5px; }
+.ir.ir-tab-overview .ir-tip span { color:#777782; font-size:13px; }
+.ir.ir-tab-overview .ir-parts { order:4; scrollbar-width:none; }
+.ir.ir-tab-overview .ir-parts button { color:#e1defb; background:#ffffff10; border-color:#ffffff30; font-size:12px; }
+.ir.ir-tab-overview .ir-parts button.on { background:#fff; color:#302a91; border-color:#fff; }
+.ir.ir-tab-overview .ir-foot { order:5; color:#d1cef2; font-size:11px; }
+.ir.ir-tab-overview .ir-foot-nav { background:#302a91; border-color:#ffffff18; }
+.ir.ir-tab-overview .ir-foot-nav .ir-ghost { color:#e0dcff; background:#ffffff15; }
+.ir.ir-tab-overview .ir-foot-nav .ir-next { color:#302a91; background:white; }
+.rv-reporting .rv { background:white; }
+.rv-reporting .rv > .as-demo { font-size:10px; }
+.ir button:focus-visible,.dm button:focus-visible,.dr-lightbox button:focus-visible { outline:3px solid #8c7efa; outline-offset:3px; }
+@media (max-width:360px) { .ir .ir-body { padding:22px 16px 14px; } .ir .ir-row { gap:12px; } .ir .ir-bar b { font-size:19px; } }
+.ir-pattern-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.ir .ir-pattern-heading button { display:grid; place-items:center; flex:none; width:44px; height:44px; min-height:44px; padding:0; border:0; border-radius:6px; color:#fff; background:#08d47b; cursor:pointer; }
+.ir .dm-panel-art { pointer-events:none; opacity:.5; }
+.ir .dm-map-blueprint .dm-panel-art { filter:brightness(0) invert(1); opacity:.4; }
+.ir .dm-map-blueprint .dm-zone,.ir .dm-map-blueprint .dm-zone.picked { fill:none; stroke:none; }
+.ir .dm-map-blueprint .dm-glass,.ir .dm-map-blueprint .dm-wheel,.ir .dm-map-pattern .dm-glass,.ir .dm-map-pattern .dm-wheel { visibility:hidden; }
+.ir .dm-map-pattern .dm-zone:not(.sev-low):not(.sev-medium):not(.sev-high) { fill:none; stroke:none; }
+.ir .dm-map-pattern .dm-panel-art { opacity:.18; }
+/* Keep marks in the image's own coordinate system; never square-crop evidence. */
+.ir .ir-row .rv-photo { height:auto; }
+.ir .dm-map-pattern .dm-zone { stroke:none; }
+@media (max-width:360px) {
+ .ir .ir-tabs button { min-width:0; padding:0 6px; font-size:12px; }
+}

@@ -1,0 +1,97 @@
+/* One typeface for every page: Apple's system font (SF Pro). On Apple devices this is the real SF Pro
+   (Text at small sizes, Display at large sizes, picked automatically). Other devices use their own system UI font. */
+:root {
+  --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --mono-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+html, body, body *:not(svg):not(svg *):not(code):not(pre):not(kbd):not(samp) {
+  font-family: var(--app-font) !important;
+}
+code, pre, kbd, samp { font-family: var(--mono-font) !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+/* Apple-style hierarchy: semibold large titles with tight tracking, regular body, medium labels */
+h1, h2 { font-weight: 600 !important; letter-spacing: -0.026em !important; }
+h3, h4 { font-weight: 600 !important; letter-spacing: -0.015em !important; }
+p, li, label, dd, dt, small, span { letter-spacing: -0.005em; }
+b, strong { font-weight: 600; }
+button, input, select, textarea { font-weight: inherit; letter-spacing: -0.005em; }
+.g-btn, .rv2-btn { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+/* numbers line up like SF's tabular figures where we show counters and times */
+.g-rows dd, .vm-chips em, time, [class*="timer"], [class*="count"] { font-variant-numeric: tabular-nums; }
+
+/* ===== Apple type scale (HIG): Large Title 34 / Body 17 / Subhead 15 / Footnote 13 ===== */
+html body .g-app .g-screen h1,
+html body .g-app .vehicle-intro h1,
+html body .g-app .g-copy h1 { font-size: 34px !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -0.03em !important; }
+html body .g-app .g-screen h2,
+html body .g-app .vehicle-model h2 { font-weight: 700 !important; letter-spacing: -0.028em !important; }
+/* body copy: 17px, regular, comfortable leading, secondary label colour */
+html body .g-app .g-sub,
+html body .g-app .vehicle-intro p,
+html body .g-app .g-copy .g-sub { font-size: 17px !important; line-height: 1.38 !important; letter-spacing: -0.022em !important; max-width: 34ch; }
+/* list rows: 17 semibold title, 15 regular description */
+html body .g-app .g-perks b,
+html body .g-app .g-steps b,
+html body .g-app .scan-overview-trigger b { font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -0.022em !important; }
+html body .g-app .g-perks span:not(.g-ico),
+html body .g-app .g-steps span:not(.g-ico),
+html body .g-app .scan-overview-trigger small { font-size: 15px !important; font-weight: 400 !important; line-height: 1.35 !important; letter-spacing: -0.016em !important; }
+/* checklist rows 17px regular like Settings rows */
+html body .g-app .g-list label,
+html body .g-app .g-list label > span:not(.g-box) { font-size: 17px !important; line-height: 1.3 !important; letter-spacing: -0.022em !important; }
+/* field labels, notes, chips: footnote 13 */
+html body .g-app .g-field > span,
+html body .g-app .g-note,
+html body .g-app .vm-chips em { font-size: 13px !important; letter-spacing: -0.006em !important; }
+html body .g-app .g-note { font-size: 15px !important; line-height: 1.35 !important; }
+/* primary buttons 17 semibold */
+html body .g-app .g-btn { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -0.022em !important; }
+html body .g-app .g-btn.ghost { font-size: 15px !important; font-weight: 500 !important; }
+html body .g-app .g-rows dt, html body .g-app .g-rows dd { font-size: 17px !important; letter-spacing: -0.022em !important; }
+html body .g-app .vehicle-model > div > span { font-size: 13px !important; }
+
+/* checklist: 16 regular; the long consent paragraph is a 14 footnote-style row */
+html body .g-app .g-list label,
+html body .g-app .g-list label > span:not(.g-box) { font-size: 16px !important; line-height: 1.3 !important; }
+html body .g-app .g-list .g-consent label,
+html body .g-app .g-list .g-consent label > span:not(.g-box) { font-size: 14px !important; line-height: 1.38 !important; letter-spacing: -0.01em !important; }
+
+/* card rows (login perks, plan, "what you'll record"): 16 semibold title, 14 regular description */
+html body .g-app .g-perks b, html body .g-app .g-steps b, html body .g-app .scan-overview-trigger b { font-size: 16px !important; }
+html body .g-app .g-perks span:not(.g-ico), html body .g-app .g-steps span:not(.g-ico), html body .g-app .scan-overview-trigger small { font-size: 14px !important; line-height: 1.38 !important; }
+html body .g-app .g-steps li, html body .g-app .scan-overview-trigger { gap: 14px; }
+
+/* ===== Coverage popup (tap a number on the route map): same Apple scale ===== */
+html body .as-brief .as-brief-card h2 { font-size: 28px !important; line-height: 1.12 !important; font-weight: 700 !important; letter-spacing: -0.028em !important; }
+html body .as-brief .as-brief-card header > span:first-child,
+html body .as-brief .as-brief-card header span { font-size: 13px !important; font-weight: 500 !important; letter-spacing: -0.006em !important; }
+html body .as-brief .as-brief-card h3 { font-size: 13px !important; font-weight: 500 !important; letter-spacing: -0.006em !important; }
+html body .as-brief .as-brief-card b { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -0.022em !important; line-height: 1.25 !important; }
+html body .as-brief .as-brief-card li { font-size: 16px !important; font-weight: 400 !important; letter-spacing: -0.02em !important; line-height: 1.3 !important; }
+html body .as-brief .as-brief-card p,
+html body .as-brief .as-brief-card .as-brief-group span:not([class]) { font-size: 15px !important; font-weight: 400 !important; line-height: 1.38 !important; letter-spacing: -0.016em !important; }
+html body .as-brief .as-brief-card .as-brief-foot { font-size: 13px !important; line-height: 1.38 !important; letter-spacing: -0.006em !important; }
+html body .as-brief .as-brief-card figcaption { font-size: 12px !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+html body .as-brief .as-brief-btn { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -0.022em !important; }
+
+/* ===== Vehicle inspection checklist: Apple scale + a footer that never lets text show through ===== */
+html body .as-page .as-heading h1 { font-size: 34px !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -0.03em !important; }
+html body .as-page .vi .as-heading > p { font-size: 15px !important; line-height: 1.4 !important; font-weight: 400 !important; letter-spacing: -0.016em !important; }
+html body .as-page .vi .vi-prog-text b { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -0.022em !important; }
+html body .as-page .vi .vi-prog-text span { font-size: 14px !important; letter-spacing: -0.01em !important; }
+html body .as-page .vi li article h2 { font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -0.022em !important; }
+html body .as-page .vi li article > p { font-size: 15px !important; font-weight: 400 !important; line-height: 1.38 !important; letter-spacing: -0.016em !important; }
+html body .as-page .vi li article button, html body .as-page .vi li article a { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.016em !important; }
+/* footer: solid frosted bar with a hairline, so scrolling text can never show through the "views left" line */
+html body .as-page .vi-foot { background: rgba(248, 250, 253, .94) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid #e4e8ef; padding-top: 12px !important; gap: 8px !important; }
+html body .as-page .vi-foot p { font-size: 13px !important; font-weight: 500 !important; letter-spacing: -0.006em !important; line-height: 1.3 !important; }
+html body .as-page .vi-foot button { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -0.022em !important; }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) {
+  html body .as-page .vi-foot { background: rgba(17, 19, 24, .92) !important; border-top-color: #2b3340; }
+}

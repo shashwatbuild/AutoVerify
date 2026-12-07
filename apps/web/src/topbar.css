@@ -1,0 +1,63 @@
+/* Top app bar: calm, symmetrical, one hairline edge to edge. Light and dark. Loaded last on purpose. */
+.g-app, .as-page { --bar-surface: #f8fafd; --bar-hair: #e3e9f1; --bar-ink: #1f2937; }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .g-app, .as-page { --bar-surface: #111318; --bar-hair: #262d38; --bar-ink: #e8eef9; } }
+.g-nav { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; height: calc(58px + env(safe-area-inset-top)); min-height: 58px; padding-left: 14px; padding-right: 14px; background: var(--bar-surface); box-shadow: none; }
+.g-nav::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 1px; transform: translateX(-50%); background: var(--bar-hair); pointer-events: none; }
+.g-navl, .g-navr { display: flex; align-items: center; height: 100%; } .g-navl { justify-content: flex-start; } .g-navr { justify-content: flex-end; }
+.g-navt { color: var(--bar-ink); font-size: 17px; font-weight: 600; letter-spacing: -.02em; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* both round buttons: the same size, the same soft glass, the same press */
+.g-nav .g-back, .g-nav .account-icon { width: 40px; height: 40px; min-width: 40px; min-height: 40px; margin: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, background .2s; -webkit-tap-highlight-color: transparent; }
+.g-nav .g-back { background: #fff; border: 1px solid #dfe6f0; color: #2a4a86; box-shadow: 0 1px 2px rgba(23, 43, 77, .06), 0 4px 10px rgba(23, 43, 77, .05); }
+.g-nav .g-back svg { transform: translateX(-1px); }
+.g-nav .account-icon { border: 0; color: #fff; background: linear-gradient(145deg, #5b9bff 0%, #3a63f0 100%); box-shadow: 0 0 0 1px rgba(58, 99, 240, .25), 0 4px 10px rgba(58, 99, 240, .26), inset 0 1px 0 rgba(255, 255, 255, .35); position: relative; }
+.g-nav .g-back:active, .g-nav .account-icon:active { transform: scale(.92); }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) {
+  .g-nav .g-back { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #d6e4ff; box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+  .g-nav .account-icon { background: linear-gradient(145deg, #5b9bff 0%, #3a5fe0 100%); box-shadow: 0 0 0 1px rgba(120, 160, 255, .3), 0 4px 10px rgba(58, 99, 240, .28), inset 0 1px 0 rgba(255, 255, 255, .3); }
+}
+@media (prefers-reduced-motion: reduce) { .g-nav .g-back, .g-nav .account-icon { transition: none; } }
+
+/* fixed size, smooth scroll: the edge line and a soft shadow fade in with the scroll position (--p is set from the page scroll) */
+.g-nav { --p: 0; height: calc(58px + env(safe-area-inset-top)); min-height: calc(58px + env(safe-area-inset-top)); max-height: calc(58px + env(safe-area-inset-top)); box-shadow: 0 12px 26px -16px rgba(15, 25, 45, calc(var(--p) * .3)); will-change: box-shadow; }
+.g-nav::after { opacity: var(--p); }
+.g-nav > :not(.g-navl):not(.g-navt):not(.g-navr) { position: absolute; top: 100%; left: 0; right: 0; }   /* a connection notice must never push the bar taller */
+.g-nav .g-navt { transform: translateY(calc((1 - var(--p)) * 0px)); }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .g-nav { box-shadow: 0 12px 26px -16px rgba(0, 0, 0, calc(var(--p) * .8)); } }
+html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 360 hub top bar: back arrow, centred title, no counter, no camera icons */
+.g-hubscreen .g-hubtop { grid-template-columns: 44px 1fr 44px; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); min-height: 64px; }
+.g-hubscreen .g-hubback { width: 40px; height: 40px; background: rgba(255, 255, 255, .1); border: .5px solid rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); transition: transform .18s ease, background .18s ease; }
+.g-hubscreen .g-hubback:active { transform: scale(.92); background: rgba(255, 255, 255, .18); }
+.g-hubscreen .g-step b { font-size: 17px; font-weight: 600; letter-spacing: -.022em; }
+.g-hubscreen .g-step span { font-size: 12.5px; letter-spacing: .01em; color: rgba(255, 255, 255, .6); }
+.g-hubscreen .g-tchip { padding: 9px 15px; font-size: 13px; font-weight: 500; letter-spacing: -.005em; border: .5px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .9); }
+.g-hubscreen .g-tchip.done { border-color: rgba(52, 224, 161, .45); background: rgba(52, 224, 161, .1); }
+.g-hubscreen .g-tray { padding-top: 12px; gap: 14px; }
+.g-hubscreen .g-gbar { height: 4px; }
+.g-hubscreen .g-pcard { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); }
+.g-hubscreen .g-pcard span:empty { background: rgba(255, 255, 255, .22); }
+
+/* the login page's brand bar behaves like every other top bar: no line at rest, a hairline once the page scrolls */
+.motor-login-brand { box-shadow: none !important; position: sticky; top: 0; }
+.motor-login-brand::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 1px; transform: translateX(-50%); background: var(--bar-hair); opacity: var(--sp, 0); pointer-events: none; }
+
+/* the "Stop the inspection?" dialog over the scans pages (they scroll the window) */
+.g-modal-fix .g-modalback { position: fixed; z-index: 300; }
+.g-modal-fix .g-modal { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; }
+
+/* The page never slides sideways: nothing may be wider than the screen, and a sideways swipe does not move it. */
+html { overflow-x: hidden; overscroll-behavior-x: none; }
+html, body { max-width: 100%; }
+body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
+.g-app, .as-page { max-width: 100%; overflow-x: clip; }   /* not the inner columns: the top bar reaches out to the screen edges through them, and clipping them cut the back button */
+.g-screen, .as-page main { max-width: 100%; }
+.g-hub-stage, .as-camera, .g-cam, .g-hubscreen { touch-action: none; }
+
+/* who is signing in: a customer (mobile + code) or a reviewer (email + password) */
+.g-role { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 0 2px; padding: 4px; border-radius: 14px; background: rgba(120, 120, 128, .14); }
+.g-role > * { all: unset; box-sizing: border-box; text-align: center; padding: 9px 10px; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: #6e6e73; cursor: pointer; }
+.g-role .on { background: #fff; color: #1d1d1f; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .g-role .on { background: #3a3a3c; color: #fff; } .g-role > * { color: #9aa6b8; } }

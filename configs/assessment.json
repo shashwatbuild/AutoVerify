@@ -1,0 +1,38 @@
+{
+  "version": "assessment-v2",
+  "required_damage_types": [
+    "DENT",
+    "SCRATCH",
+    "CRACK",
+    "BROKEN",
+    "MISSING"
+  ],
+  "view_score_min": 0.85,
+  "finding_score_min": 0.85,
+  "automation_enabled": false,
+  "calibration": {
+    "validated": false,
+    "report": null,
+    "note": "Scores are provisional routing scores, not correctness probabilities. Automatic real-vehicle approval stays disabled until an independent calibration report is approved."
+  },
+  "damage_types_by_panel": {
+    "WINDSHIELD": [
+      "SCRATCH",
+      "CRACK",
+      "BROKEN",
+      "MISSING"
+    ],
+    "HEADLAMPS": [
+      "SCRATCH",
+      "CRACK",
+      "BROKEN",
+      "MISSING"
+    ],
+    "TAIL_LAMPS": [
+      "SCRATCH",
+      "CRACK",
+      "BROKEN",
+      "MISSING"
+    ]
+  }
+}

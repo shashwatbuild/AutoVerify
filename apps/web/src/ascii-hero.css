@@ -1,0 +1,18 @@
+/* no card, no border, no shadow: the characters sit straight on the page */
+.ah { position: relative; width: calc(100% + 28px); margin: 4px -14px; background: none; pointer-events: none; }
+.ah canvas { display: block; position: absolute; inset: 0; }
+
+/* the first screen: a column the full height of the phone, the solution in a bordered card, Login at the bottom */
+html body .g-app .g-screen.lp { display: flex; flex-direction: column; min-height: 100dvh; gap: 18px; box-sizing: border-box; }
+html body .g-app .g-screen.lp .g-foot { margin-top: auto; padding-top: 8px; }
+html body .g-app .g-screen.lp .g-hero.login { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; text-align: center; }
+html body .g-app .g-screen.lp .g-hero.login h1 { font-size: clamp(36px, 11vw, 52px); line-height: 1.06; letter-spacing: -0.04em; }
+.lp-steps { list-style: none; margin: 14px 0 4px; padding: 26px 22px 14px; display: grid; gap: 0; border: 1.5px solid #cfd9f2; border-radius: 26px; background: #ffffffcc; position: relative; box-shadow: 0 14px 40px #1b2c5a12; }
+.lp-steps::before { content: attr(data-label); position: absolute; top: -10px; left: 22px; padding: 0 10px; background: #f8faff; font: 700 14px/1 system-ui, -apple-system, sans-serif; letter-spacing: .01em; color: #3a63f0; }
+.lp-steps li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e8edf8; }
+.lp-steps li:last-child { border-bottom: 0; }
+.lp-steps i.ic { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-style: normal; }
+.lp-steps i.blue { background: #e4edff; color: #2f5be8; } .lp-steps i.green { background: #dff5e6; color: #1f9d55; } .lp-steps i.amber { background: #fff0d4; color: #d98200; }
+.lp-steps span { font-size: 19px; font-weight: 600; line-height: 1.25; color: #1f2a44; }
+html body .g-app .g-screen.lp .g-hero.login h1 span { color: inherit; }
+html body .g-app .g-screen.lp .g-hero.login h1 em.lp-blue { color: #1a73e8; font-style: normal; }

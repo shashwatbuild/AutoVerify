@@ -1,0 +1,89 @@
+/* Camera-first landscape layout. The rails float over the full-screen feed. */
+.focus-assist.fa-landscape-camera { --camera-left:calc(88px + env(safe-area-inset-left)); --camera-right:calc(104px + env(safe-area-inset-right)); }
+.focus-assist.fa-landscape-camera .fa-live { inset:0; }
+.focus-assist.fa-landscape-camera .fa-live video { object-fit:contain; }   /* the whole camera frame, never cut off: unused space is a dark margin */
+.focus-assist.fa-landscape-camera .cp-view-title { position:absolute; left:5px; right:4px; top:5px; font-size:9px; line-height:1.15; color:white; text-shadow:0 1px 4px #000; }
+.focus-assist.fa-landscape-camera .cp-complete { position:absolute; right:4px; bottom:3px; color:#73ffa9; }
+.focus-assist.fa-landscape-camera .cp-count { position:absolute; z-index:3; left:env(safe-area-inset-left); bottom:max(10px,env(safe-area-inset-bottom)); width:88px; text-align:center; color:#fff; font-size:10px; font-weight:600; }
+.focus-assist.fa-landscape-camera .fa-shutter-label { position:absolute; top:calc(100% + 10px); white-space:nowrap; font-size:10px; font-weight:600; color:white; text-shadow:0 1px 3px #000; }
+@media (orientation:landscape) {
+ .focus-assist.fa-landscape-camera .cp-rail { display:block; position:absolute; top:0; bottom:0; z-index:1; background:rgba(28,27,46,.38); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+ .focus-assist.fa-landscape-camera .cp-rail.l { left:0; width:var(--camera-left); }
+ .focus-assist.fa-landscape-camera .cp-rail.r { right:0; width:var(--camera-right); }
+ .focus-assist.fa-landscape-camera .cp-strip { position:absolute; top:12px; bottom:35px; left:calc(env(safe-area-inset-left) + 10px); width:68px; display:flex; flex-direction:column; gap:6px; }
+ .focus-assist.fa-landscape-camera .cp-strip li { width:100%; height:auto; flex:1; min-height:0; max-height:104px; border-radius:5px; border:1px solid #ffffff36; background:#ffffff15; transform:none; box-shadow:none; }
+ .focus-assist.fa-landscape-camera .cp-strip li.now { border:2px solid white; background:#ffffff30; }
+ .focus-assist.fa-landscape-camera .cp-strip li.done { border:2px solid #3dff8a; }
+ .focus-assist.fa-landscape-camera .cp-strip li b { font-size:11px; left:5px; bottom:4px; }
+ .focus-assist.fa-landscape-camera .cp-strip li img + b { background:#141829b3; padding:2px 4px; border-radius:3px; }
+ .focus-assist.fa-landscape-camera .cp-locator { right:calc(env(safe-area-inset-right) + 2px); bottom:max(8px,env(safe-area-inset-bottom)); width:100px; height:64px; background:none; }
+ .focus-assist.fa-landscape-camera[data-ui-stage=capture] .fa-top { inset:0; padding:0; display:block; pointer-events:none; background:none; }
+ .focus-assist.fa-landscape-camera .fa-top button,.focus-assist.fa-landscape-camera .fa-top details { pointer-events:auto; }
+ .focus-assist.fa-landscape-camera .fa-top .fa-heading { position:absolute; top:max(12px,env(safe-area-inset-top)); left:calc(var(--camera-left) + 16px); right:calc(var(--camera-right) + 16px); padding:0; gap:4px; text-shadow:0 1px 5px #0009; }
+ .focus-assist.fa-landscape-camera .fa-top .fa-heading strong { font-size:15px; font-weight:650; }
+ .focus-assist.fa-landscape-camera .fa-heading > span { font-size:10px; padding:3px 9px; background:#20232b9e; }
+ .focus-assist.fa-landscape-camera .fa-top .fa-close { position:absolute; top:max(8px,env(safe-area-inset-top)); right:calc(env(safe-area-inset-right) + 8px); min-height:44px; width:88px; padding:0; background:none; border:0; }
+ .focus-assist.fa-landscape-camera .fa-close svg { display:none; }
+ .focus-assist.fa-landscape-camera .fa-close .fa-cancel { display:block; font-size:15px; font-weight:600; text-shadow:0 1px 4px #0009; }
+ .focus-assist.fa-landscape-camera .fa-top .fa-header-actions { position:absolute; top:54px; right:calc(env(safe-area-inset-right) + 8px); width:88px; display:flex; flex-direction:row; justify-content:center; align-items:center; gap:0; }
+ .focus-assist.fa-landscape-camera .fa-header-actions .fa-voice { width:40px; height:40px; min-height:40px; background:none; }
+ .focus-assist.fa-landscape-camera .fa-options > summary { font-size:10px; width:44px; height:44px; display:grid; place-items:center; background:none; padding:0; }
+ .focus-assist.fa-landscape-camera .fa-options > summary svg { width:20px; height:20px; }
+ .focus-assist.fa-landscape-camera .fa-options > div { position:absolute; top:44px; right:0; width:205px; z-index:8; }
+ .focus-assist.fa-landscape-camera .fa-options[open] { z-index:8; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-controls { position:fixed; left:auto; right:calc(env(safe-area-inset-right) + 14px); top:50%; bottom:auto; transform:translateY(-50%); display:grid; place-items:center; width:76px; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-shutter { position:relative; width:70px; height:70px; border:4px solid #ffffff90; background:#fff; box-shadow:inset 0 0 0 2px #333a4b; outline:0; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-shutter:disabled { background:#ffffff80; opacity:.7; }
+ .focus-assist.fa-landscape-camera .fa-shutter svg { display:none; }
+ .focus-assist.fa-landscape-camera[data-ui-stage=capture] .fa-stage-capture { left:calc(var(--camera-left) + 12px); right:calc(var(--camera-right) + 12px); bottom:max(12px,env(safe-area-inset-bottom)); width:auto; max-width:360px; max-height:calc(100dvh - 120px); margin:0 auto; overflow:visible; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-copy { padding:10px 14px; gap:6px; border-radius:14px; background:#22252dc9; border:1px solid #ffffff25; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture h1 { font-size:16px; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture p { font-size:11px; line-height:1.3; }
+ .focus-assist.fa-landscape-camera .fa-capture-hint { max-width:300px; }
+ .focus-assist.fa-landscape-camera .fa-quality { gap:14px; }
+ .focus-assist.fa-landscape-camera .fa-quality span { font-size:10px; }
+ .focus-assist.fa-landscape-camera .fa-arm { min-height:44px; padding:6px 16px; font-size:12px; }
+ .focus-assist.fa-landscape-camera[data-auto-active=true] .fa-capture-copy { padding:8px 14px; margin:auto; }
+ .focus-assist.fa-landscape-camera[data-ui-stage=capture] .fa-guide-region { left:calc(var(--camera-left) + 18px); right:calc(var(--camera-right) + 18px); top:48%; height:calc(100% - 110px); }
+ .focus-assist.fa-landscape-camera .fa-segments { opacity:.35; }
+ .focus-assist.fa-landscape-camera[data-capture-state=holding] .fa-segments,.focus-assist.fa-landscape-camera[data-capture-state=saved] .fa-segments { opacity:.9; }
+ .focus-assist.fa-landscape-camera .fa-route-status { top:65px; left:calc(var(--camera-left) + 12px); right:calc(var(--camera-right) + 12px); transform:none; width:fit-content; max-width:360px; margin:auto; font-size:10px; padding:5px 10px; }
+ .focus-assist.fa-landscape-camera .fa-route-status[data-status=monitored] { padding:3px 8px; background:#172b2199; color:#b7f8d1; }
+ .focus-assist.fa-landscape-camera .fa-simulation { top:auto; bottom:4px; font-size:8px; padding:2px 6px; opacity:.85; }
+ .focus-assist.fa-landscape-camera .fa-example-in-camera { top:70px; left:calc(var(--camera-left) + 12px); width:120px; }
+ .focus-assist.fa-landscape-camera .fa-camera-status { bottom:64px; left:var(--camera-left); right:var(--camera-right); }
+ .focus-assist.fa-landscape-camera .fa-on-camera-saved { bottom:30%; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-alert { max-height:64px; overflow-y:auto; font-size:10px !important; }
+}
+@media (orientation:landscape) and (max-height:350px) {
+ .focus-assist.fa-landscape-camera .fa-capture-hint { display:none; }
+ .focus-assist.fa-landscape-camera .fa-capture-copy { padding:8px 12px; }
+ .focus-assist.fa-landscape-camera .cp-locator { height:48px; }
+ .focus-assist.fa-landscape-camera .fa-top .fa-header-actions { top:45px; }
+}
+@media (orientation:landscape) {
+ .focus-assist.fa-landscape-camera .fa-top .fa-header-actions .fa-options { position:relative; top:auto; right:auto; bottom:auto; }
+ .focus-assist.fa-landscape-camera[data-ui-stage=capture] .fa-simulation { top:auto; bottom:4px; height:auto; white-space:nowrap; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-controls { grid-template-columns:1fr; gap:0; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-copy { display:grid; grid-template-columns:1fr auto; gap:6px 12px; text-align:left; padding:10px 12px; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-copy h1 { grid-column:1; grid-row:1; text-align:left; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-hint { display:none; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-quality { grid-column:1; grid-row:2; justify-content:flex-start; gap:10px; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-arm { grid-column:2; grid-row:1 / span 2; max-width:145px; min-height:44px; padding:8px 12px; text-align:center; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-capture-copy:has(.fa-nav-arrows) { display:flex; text-align:center; }
+ .focus-assist.fa-landscape-camera[data-auto-active=true] .fa-stage-capture .fa-capture-copy { display:block; text-align:center; }
+ .focus-assist.fa-landscape-camera[data-auto-active=true] .fa-stage-capture .fa-capture-copy h1 { text-align:center; }
+}
+@media (orientation:landscape) {
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-quality { flex-wrap:nowrap; gap:8px; }
+ .focus-assist.fa-landscape-camera .fa-stage-capture .fa-quality span { white-space:nowrap; gap:4px; }
+}
+/* Keep the framing region for analysis, without drawing a large frame over the
+   vehicle. Readiness stays in the status and capture control. */
+@media (orientation:landscape) {
+ .focus-assist.fa-landscape-camera .fa-segments { display:none; }
+ .focus-assist.fa-landscape-camera[data-capture-state=holding] .fa-shutter { border-color:#64f89a; }
+}
+@media (orientation:landscape) {
+ .focus-assist.fa-landscape-camera[data-ui-stage=capture] .fa-guide-region { left:var(--camera-left); right:var(--camera-right); top:50%; height:100%; }
+}

@@ -1,0 +1,366 @@
+.focus-assist { --fa-blue:#0755ff; position:fixed; inset:0; z-index:100; height:100dvh; overflow:hidden; background:#15202c; color:#10141e; font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+.focus-assist *, .focus-assist *::before, .focus-assist *::after { box-sizing:border-box; }
+.focus-assist button { all:unset; box-sizing:border-box; cursor:pointer; touch-action:manipulation; }
+.focus-assist button:focus-visible, .focus-assist input:focus-visible { outline:3px solid #aac5ff; outline-offset:3px; }
+.focus-assist button:disabled { opacity:.45; cursor:not-allowed; }
+.focus-assist h1,.focus-assist p,.focus-assist figure { margin:0; }
+.focus-assist .fa-live { position:absolute; inset:90px 0 390px; bottom:min(390px,56dvh); background:#15202c; }
+.focus-assist .fa-live video { width:100%; height:100%; object-fit:contain; display:block; }
+.focus-assist .fa-source { position:absolute; pointer-events:none; }
+.focus-assist .fa-guide-region { position:absolute; }
+.focus-assist .fa-segments { width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 0 1px #0003); }
+.focus-assist .fa-segments path { stroke:#ffd4a0; stroke-width:3; stroke-linecap:round; fill:none; opacity:.8; }   /* small, light orange dots: the view stays visible through them */
+.focus-assist .fa-segments.adjust path { stroke:#ffc58a; }
+.focus-assist .fa-segments path.filled { stroke:#7be8a6; opacity:.95; }
+.focus-assist .fa-horizon { display:none; position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; color:#ffd4a0; filter:drop-shadow(0 1px 2px #0009); }
+.focus-assist[data-ui-stage=capture] .fa-horizon { display:block; }
+.focus-assist .fa-horizon circle { fill:currentColor; }
+.focus-assist .fa-horizon .fa-horizon-thread { stroke:currentColor; stroke-width:1; opacity:.16; }
+.focus-assist .fa-horizon .fa-horizon-center { fill:none; stroke:currentColor; stroke-width:1; opacity:.65; }
+.focus-assist[data-capture-state=holding] .fa-horizon,
+.focus-assist[data-capture-state=saved] .fa-horizon { color:#7be8a6; }
+.focus-assist .fa-on-camera-saved { position:absolute; left:50%; bottom:12%; transform:translateX(-50%); display:flex; flex-direction:column; gap:4px; align-items:center; color:white; white-space:nowrap; font-size:12px; font-weight:650; }
+.focus-assist .fa-on-camera-saved svg { border-radius:50%; background:#00b941; border:2px solid white; padding:3px; height:40px; width:40px; }
+.focus-assist .fa-on-camera-saved span { background:#13202bd9; padding:4px 9px; border-radius:20px; }
+.focus-assist .fa-camera-status { position:absolute; bottom:12px; left:12px; right:12px; display:grid; justify-items:center; gap:5px; pointer-events:none; }
+.focus-assist .fa-camera-status > span { display:flex; align-items:center; gap:6px; background:#101c2be6; color:white; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:600; text-align:center; }
+.focus-assist .fa-camera-status progress { width:110px; height:3px; accent-color:#05e660; }
+.focus-assist .fa-top { position:absolute; top:0; left:0; right:0; padding:max(15px,env(safe-area-inset-top)) 16px 8px; display:grid; grid-template-columns:40px 1fr 40px; gap:8px; align-items:start; color:white; z-index:3; }
+.focus-assist .fa-close,.focus-assist .fa-voice { display:grid; place-items:center; min-height:40px; width:40px; border-radius:50%; color:white; background:#ffffff16; }
+.focus-assist .fa-heading { display:grid; justify-items:center; text-align:center; gap:6px; padding-top:5px; }
+.focus-assist .fa-heading strong { font-size:16px; line-height:1.25; letter-spacing:-.025em; }
+.focus-assist .fa-heading > span { color:#e7efff; font-size:11px; line-height:1.2; background:#ffffff18; padding:4px 10px; border-radius:20px; }
+.focus-assist .fa-voice[aria-checked=false] { color:#b5c0d3; }
+.focus-assist .fa-simulation { position:absolute; top:85px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#fff0cc; color:#624000; border-radius:5px; font-size:10px; padding:4px 7px; z-index:3; }
+.focus-assist .fa-sheet { position:absolute; bottom:0; left:0; right:0; height:390px; max-height:56dvh; padding:22px 20px max(12px,env(safe-area-inset-bottom)); overflow-y:auto; border-radius:26px 26px 0 0; background:white; display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; z-index:4; box-shadow:0 -2px 16px #0001; }
+.focus-assist .fa-handle { position:absolute; top:9px; left:50%; transform:translateX(-50%); width:42px; height:5px; border-radius:8px; background:#d9dde4; }
+.focus-assist .fa-sheet h1 { font-size:clamp(21px,5.6vw,28px); line-height:1.13; font-weight:750; letter-spacing:-.04em; }
+.focus-assist .fa-sheet p { font-size:13px; line-height:1.4; color:#535f71; }
+.focus-assist .fa-direction { max-width:380px; }
+.focus-assist .fa-panel-name { font-size:12px; font-weight:650; color:#0755ff; }
+.focus-assist .fa-quality { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:3px 0; }
+.focus-assist .fa-quality span { display:flex; align-items:center; gap:5px; font-size:12px; font-weight:650; }
+.focus-assist .fa-quality .pass svg { color:#00a844; border:1px solid #00ba50; border-radius:50%; padding:1px; width:20px; height:20px; }
+.focus-assist .fa-quality .pending { color:#7b8492; }
+.focus-assist .fa-verification { color:#667185; font-size:10px; line-height:1.35; }
+.focus-assist .fa-confirm { width:100%; display:grid; justify-items:center; gap:5px; }
+.focus-assist .fa-confirm label { display:flex; gap:8px; align-items:center; justify-content:center; font-size:12px; line-height:1.35; text-align:left; min-height:32px; }
+.focus-assist .fa-confirm input[type=checkbox] { appearance:auto; margin:0; padding:0; width:20px; min-width:20px; height:20px; min-height:20px; accent-color:var(--fa-blue); }
+.focus-assist .fa-guide { font-size:12px; font-weight:650; color:var(--fa-blue); min-height:32px; display:inline-flex; align-items:center; justify-content:center; }
+.focus-assist .fa-example-in-camera { position:absolute; top:6px; left:8px; width:88px; border-radius:8px; overflow:hidden; background:white; box-shadow:0 2px 12px #0005; }
+.focus-assist .fa-example-in-camera img { display:block; width:100%; height:58px; object-fit:contain; }
+.focus-assist .fa-example-in-camera figcaption { color:#25324a; font-size:9px; padding:3px; line-height:1.2; text-align:center; }
+.focus-assist .fa-capture-controls { display:grid; grid-template-columns:1fr 72px 1fr; width:100%; max-width:290px; gap:18px; align-items:center; margin:1px 0; }
+.focus-assist .fa-shutter { border-radius:50%; width:64px; height:64px; display:grid; place-items:center; background:var(--fa-blue); color:white; border:4px solid white; outline:1px solid #d5e1ff; }
+.focus-assist .fa-shutter:disabled { background:#aebbd1; opacity:.65; }
+.focus-assist .fa-primary,.focus-assist .fa-secondary { min-height:40px; padding:9px 14px; border-radius:12px; text-align:center; font-size:14px; line-height:1.3; font-weight:650; }
+.focus-assist .fa-primary { background:var(--fa-blue); color:white; }
+.focus-assist .fa-secondary { background:white; color:#536077; border:1px solid #c6cdd9; }
+.focus-assist .fa-camera-wait { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; gap:14px; color:white; font-size:14px; padding:24px; text-align:center; }
+.focus-assist .fa-alert { color:#9b3217 !important; font-size:12px !important; line-height:1.4; }
+.focus-assist .fa-result { display:grid; width:100%; gap:8px; justify-items:center; }
+.focus-assist .fa-result small { font-size:10px; color:#68788c; }
+.focus-assist .fa-pair-photos { display:flex; gap:10px; justify-content:center; width:100%; }
+.focus-assist .fa-pair-photos > div { display:grid; justify-items:center; gap:2px; flex:1; max-width:145px; min-width:0; }
+.focus-assist .fa-pair-photos img { width:100%; height:70px; object-fit:contain; border-radius:9px; background:#f0f3f8; }
+.focus-assist .fa-pair-photos span { font-size:11px; font-weight:700; }
+.focus-assist .fa-pair-photos button { font-size:11px; color:var(--fa-blue); min-height:26px; }
+.focus-assist .fa-upload-state { font-size:10px !important; }
+.focus-assist .fa-next { font-size:12px !important; font-weight:650; color:#263e6c !important; }
+.focus-assist .fa-actions { display:grid; width:100%; grid-template-columns:1fr 90px; gap:8px; }
+.focus-assist .fa-angle-progress { display:flex; width:100%; gap:0; flex-shrink:0; margin-top:5px; }
+.focus-assist .fa-angle-progress > div { flex:1; min-width:0; position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; color:#738096; }
+.focus-assist .fa-angle-progress > div::before { content:""; position:absolute; top:8px; left:0; right:0; height:1px; background:#b7c1ce; }
+.focus-assist .fa-angle-progress > div:first-child::before { left:50%; }
+.focus-assist .fa-angle-progress > div:last-child::before { right:50%; }
+.focus-assist .fa-angle-progress i { position:relative; z-index:1; width:17px; height:17px; display:grid; place-items:center; background:white; border:1px solid #8b98ad; border-radius:50%; font-size:9px; font-style:normal; }
+.focus-assist .fa-angle-progress span { font-size:8px; line-height:1.25; max-width:46px; }
+.focus-assist .fa-angle-progress .current { color:var(--fa-blue); font-weight:700; }
+.focus-assist .fa-angle-progress .current i { border:2px solid var(--fa-blue); }
+.focus-assist .fa-angle-progress .complete i,.focus-assist .fa-angle-progress .uploaded i { background:#00b648; border-color:#00b648; color:white; }
+.focus-assist .fa-progress { font-size:10px !important; color:#758095 !important; }
+.focus-assist.fa-empty { background:white; padding:30px; }
+@media (max-width:360px) { .focus-assist .fa-sheet { padding-left:14px; padding-right:14px; } .focus-assist .fa-quality { gap:9px; } .focus-assist .fa-heading strong { font-size:14px; } }
+@media (min-width:700px) and (max-height:600px) { .focus-assist .fa-live { right:320px; bottom:0; } .focus-assist .fa-top { right:320px; } .focus-assist .fa-simulation { left:calc((100% - 320px)/2); } .focus-assist .fa-sheet { left:auto; top:0; width:320px; height:100%; max-height:100%; border-radius:24px 0 0 24px; justify-content:flex-start; } }
+@media (prefers-reduced-motion:reduce) { .focus-assist * { scroll-behavior:auto !important; transition:none !important; } }
+/* Camera-first layout: the full viewport is the viewfinder. Analysis uses its cover crop. */
+.focus-assist.fa-guided { color:white; background:#101822; }
+.focus-assist.fa-guided .fa-live { inset:0; bottom:0; }
+.focus-assist.fa-guided .fa-live video { object-fit:contain; object-position:center; }
+.focus-assist.fa-guided .fa-source { inset:0; }
+.focus-assist.fa-guided .fa-guide-region { left:16px; right:16px; top:max(145px,calc(env(safe-area-inset-top) + 120px)); bottom:max(225px,calc(env(safe-area-inset-bottom) + 205px)); }
+.focus-assist.fa-guided .fa-guide-region[data-shot=CHASSIS_NUMBER],.focus-assist.fa-guided .fa-guide-region[data-shot=ODOMETER] { top:32%; height:28%; bottom:auto; }
+.focus-assist.fa-guided .fa-top { right:0; background:linear-gradient(#08111be0,#08111b00); padding-bottom:28px; }
+.focus-assist.fa-guided .fa-camera-status { top:max(90px,calc(env(safe-area-inset-top) + 80px)); bottom:auto; left:16px; right:16px; }
+.focus-assist.fa-guided[data-sim=true] .fa-camera-status { top:114px; }
+.focus-assist.fa-guided .fa-camera-status > span { max-width:100%; font-size:13px; padding:7px 12px; }
+.focus-assist.fa-guided .fa-simulation { top:82px; left:50%; font-size:9px; }
+.focus-assist.fa-guided .fa-sheet { left:0; right:0; top:auto; bottom:0; width:100%; height:auto; min-height:0; max-height:46dvh; padding:10px 18px max(12px,env(safe-area-inset-bottom)); gap:6px; color:white; background:linear-gradient(#08111b00,#08111be8 20%); border-radius:0; box-shadow:none; }
+.focus-assist.fa-guided .fa-handle { display:none; }
+.focus-assist.fa-guided .fa-car-check { display:flex; align-items:center; gap:5px; font-size:11px; font-weight:650; color:#ffda8b; }
+.focus-assist.fa-guided .fa-car-check[data-car-state=seen] { color:#81ffaf; }
+.focus-assist.fa-guided .fa-car-check[data-car-state=missing] { color:#ffca91; }
+.focus-assist.fa-guided .fa-car-check[data-car-state=unavailable] { color:#ffd390; }
+.focus-assist.fa-guided .fa-quality { gap:12px; margin:0; }
+.focus-assist.fa-guided .fa-quality span { color:#b8c1ce; font-size:10px; gap:4px; }
+.focus-assist.fa-guided .fa-quality .pass { color:white; }
+.focus-assist.fa-guided .fa-quality .pass svg { color:#68ff9b; border-color:#68ff9b; width:16px; height:16px; }
+.focus-assist.fa-guided .fa-verification { font-size:9px; color:#c0c9d7; }
+.focus-assist.fa-guided .fa-confirm label { min-height:30px; font-size:12px; color:white; }
+.focus-assist.fa-guided .fa-capture-controls { margin:0; grid-template-columns:1fr 60px 1fr; gap:18px; max-width:280px; }
+.focus-assist.fa-guided .fa-shutter { width:56px; height:56px; border-width:3px; }
+.focus-assist.fa-guided .fa-secondary { background:#152332b3; color:white; border-color:#8798ad88; min-height:38px; }
+.focus-assist.fa-guided .fa-guide { color:#b5ceff; min-height:32px; }
+.focus-assist.fa-guided .fa-car-check .fa-guide { font-size:11px; min-height:24px; padding:0 8px; text-decoration:underline; }
+.focus-assist.fa-guided .fa-angle-progress { margin-top:1px; max-width:380px; }
+.focus-assist.fa-guided .fa-angle-progress i { background:#152332; color:#b8c5d8; border-color:#95a7bf; width:15px; height:15px; font-size:8px; }
+.focus-assist.fa-guided .fa-angle-progress span { display:none; }
+.focus-assist.fa-guided .fa-angle-progress .current i { color:white; background:var(--fa-blue); border-color:white; }
+.focus-assist.fa-guided .fa-angle-progress .complete i,.focus-assist.fa-guided .fa-angle-progress .uploaded i { background:#00a83e; color:white; border-color:#73ffad; }
+.focus-assist.fa-guided .fa-progress { color:#b7c3d2 !important; font-size:9px !important; }
+.focus-assist.fa-guided .fa-review-panel { background:#101b2de8; border:1px solid #ffffff24; border-radius:20px 20px 0 0; padding-top:16px; max-height:46dvh; }
+.focus-assist.fa-guided .fa-review-panel h1 { font-size:20px; color:white; }
+.focus-assist.fa-guided .fa-review-panel p,.focus-assist.fa-guided .fa-result small { color:#c8d3e3; }
+.focus-assist.fa-guided .fa-next { color:#d3e2ff !important; }
+.focus-assist.fa-guided .fa-pair-photos img { height:58px; background:#1e2a3d; }
+.focus-assist.fa-guided .fa-pair-photos button { color:#b5ceff; }
+.focus-assist.fa-guided .fa-alert { color:#ffd5a7 !important; }
+.focus-assist.fa-guided .fa-example-in-camera { top:155px; left:24px; }
+@media (max-height:650px) and (orientation:portrait) { .focus-assist.fa-guided .fa-guide-region { top:125px; bottom:195px; } .focus-assist.fa-guided .fa-sheet { gap:3px; padding-top:6px; max-height:44dvh; } .focus-assist.fa-guided .fa-shutter { width:48px; height:48px; } .focus-assist.fa-guided .fa-capture-controls { grid-template-columns:1fr 52px 1fr; } }
+@media (orientation:landscape) and (max-height:600px) { .focus-assist.fa-guided .fa-top { right:0; } .focus-assist.fa-guided .fa-heading strong { font-size:14px; } .focus-assist.fa-guided .fa-guide-region { top:100px; bottom:125px; left:24px; right:24px; } .focus-assist.fa-guided .fa-sheet { max-height:38dvh; gap:3px; padding-top:4px; } .focus-assist.fa-guided .fa-live-controls .fa-quality,.focus-assist.fa-guided .fa-live-controls .fa-verification,.focus-assist.fa-guided .fa-live-controls .fa-angle-progress,.focus-assist.fa-guided .fa-live-controls .fa-progress { display:none; } .focus-assist.fa-guided .fa-live-controls { display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; } .focus-assist.fa-guided .fa-capture-controls { grid-column:3; grid-row:1 / span 2; } .focus-assist.fa-guided .fa-camera-status { top:70px; } .focus-assist.fa-guided[data-sim=true] .fa-camera-status { top:94px; } .focus-assist.fa-guided .fa-simulation { top:68px; } .focus-assist.fa-guided .fa-guide-region { top:130px; } }
+.focus-assist.fa-guided .fa-on-camera-saved { top:45%; bottom:auto; transform:translate(-50%,-50%); }
+/* Three successive states of one camera. Each sheet reserves only its own stage height. */
+.focus-assist.fa-three-stage .fa-live { inset:0 0 var(--fa-panel-height,236px); }
+.focus-assist.fa-three-stage .fa-guide-region { left:16px; right:16px; top:calc(50% + 28px); bottom:auto; height:min(70%,calc((100vw - 32px)*.78)); transform:translateY(-50%); }
+.focus-assist.fa-three-stage .fa-guide-region[data-shot=CHASSIS_NUMBER],.focus-assist.fa-three-stage .fa-guide-region[data-shot=ODOMETER] { top:55%; height:30%; bottom:auto; }
+.focus-assist.fa-three-stage .fa-camera-status { top:auto; bottom:10px; }
+.focus-assist.fa-three-stage .fa-on-camera-saved { top:auto; bottom:8%; transform:translateX(-50%); }
+.focus-assist.fa-three-stage .fa-heading strong { font-size:18px; }
+.focus-assist.fa-three-stage .fa-heading > span { margin-top:2px; }
+.focus-assist.fa-three-stage .fa-sheet { padding:16px 20px max(12px,env(safe-area-inset-bottom)); gap:7px; color:#10141e; background:white; border:none; border-radius:24px 24px 0 0; max-height:50dvh; overflow-y:auto; box-shadow:0 -1px 6px #0001; }
+.focus-assist.fa-three-stage .fa-sheet h1 { color:#10141e; font-size:24px; line-height:1.12; }
+.focus-assist.fa-three-stage .fa-sheet p { color:#526075; font-size:13px; }
+.focus-assist.fa-three-stage .fa-stage-capture { height:236px; max-height:48dvh; }
+.focus-assist.fa-three-stage .fa-brief-saved { height:132px; }
+.focus-assist.fa-three-stage .fa-brief-saved .fa-capture-controls { display:flex; gap:28px; justify-content:center; }
+.focus-assist.fa-three-stage .fa-stage-pair { height:260px; }
+.focus-assist.fa-three-stage .fa-stage-next { height:244px; gap:10px; }
+.focus-assist.fa-three-stage .fa-stage-complete { height:175px; }
+.focus-assist.fa-three-stage .fa-car-check { font-size:10px; line-height:1.3; color:#865900; min-height:15px; }
+.focus-assist.fa-three-stage .fa-car-check[data-car-state=seen] { color:#007e32; }
+.focus-assist.fa-three-stage .fa-car-check[data-car-state=missing],.focus-assist.fa-three-stage .fa-car-check[data-car-state=unavailable] { color:#a25210; }
+.focus-assist.fa-three-stage .fa-quality { gap:16px; }
+.focus-assist.fa-three-stage .fa-quality span { color:#7b8492; font-size:11px; }
+.focus-assist.fa-three-stage .fa-quality .pass { color:#10141e; }
+.focus-assist.fa-three-stage .fa-quality .pass svg { color:#00a745; border-color:#00b24b; }
+.focus-assist.fa-three-stage .fa-confirm { min-height:30px; justify-content:center; }
+.focus-assist.fa-three-stage .fa-confirm label { color:#536075; min-height:30px; font-size:11px; }
+.focus-assist.fa-three-stage .fa-verification { color:#65748a; font-size:10px; display:flex; align-items:center; min-height:30px; }
+.focus-assist.fa-three-stage .fa-guide { color:var(--fa-blue); font-size:12px; min-height:28px; }
+.focus-assist.fa-three-stage .fa-secondary { color:#56637a; background:white; border-color:#c6cedb; }
+.focus-assist.fa-three-stage .fa-shutter { height:56px; width:56px; }
+.focus-assist.fa-three-stage .fa-primary { width:100%; max-width:440px; min-height:45px; font-size:17px; }
+.focus-assist.fa-three-stage .fa-pair-photos { gap:12px; }
+.focus-assist.fa-three-stage .fa-pair-photos > div { max-width:175px; }
+.focus-assist.fa-three-stage .fa-pair-photos img { height:80px; background:#f0f3f8; }
+.focus-assist.fa-three-stage .fa-pair-photos span { font-size:12px; }
+.focus-assist.fa-three-stage .fa-pair-photos button { color:var(--fa-blue); min-height:30px; }
+.focus-assist.fa-three-stage .fa-upload-state { font-size:10px !important; }
+.focus-assist.fa-three-stage .fa-result { gap:8px; }
+.focus-assist.fa-three-stage .fa-result p { color:#647287; }
+.focus-assist.fa-three-stage .fa-result .fa-guide { min-height:25px; }
+.focus-assist.fa-three-stage .fa-alert { color:#943f15 !important; font-size:11px !important; }
+.focus-assist.fa-three-stage .fa-angle-progress { width:100%; max-width:440px; margin-top:0; }
+.focus-assist.fa-three-stage .fa-angle-progress i { width:18px; height:18px; border-color:#9faabb; background:white; }
+.focus-assist.fa-three-stage .fa-angle-progress span { display:block; color:#526075; font-size:9px; line-height:1.25; max-width:47px; }
+.focus-assist.fa-three-stage .fa-angle-progress .current i { background:var(--fa-blue); border-color:var(--fa-blue); }
+.focus-assist.fa-three-stage .fa-angle-progress .current span { color:#10141e; font-weight:700; }
+.focus-assist.fa-three-stage .fa-angle-progress .complete i { background:#00b747; color:white; border-color:#00b747; }
+.focus-assist.fa-three-stage .fa-review-link { min-height:20px; font-size:10px; }
+.focus-assist.fa-three-stage .fa-example-in-camera { top:110px; left:24px; }
+@media (max-width:360px) and (orientation:portrait) { .focus-assist.fa-three-stage .fa-stage-capture { height:228px; } .focus-assist.fa-three-stage .fa-stage-next { height:244px; } .focus-assist.fa-three-stage .fa-sheet { padding:12px 14px max(10px,env(safe-area-inset-bottom)); gap:5px; } .focus-assist.fa-three-stage .fa-sheet h1 { font-size:21px; } .focus-assist.fa-three-stage .fa-guide-region { height:min(64%,calc((100vw - 32px)*.78)); } }
+@media (orientation:landscape) and (max-height:600px) {
+  .focus-assist.fa-three-stage .fa-sheet { max-height:48dvh; border-radius:20px 20px 0 0; padding:10px 20px max(8px,env(safe-area-inset-bottom)); }
+  .focus-assist.fa-three-stage .fa-stage-capture { height:132px; display:grid; grid-template-columns:1fr 1fr 1fr; align-content:center; align-items:center; gap:4px 14px; }
+  .focus-assist.fa-three-stage .fa-stage-capture h1 { grid-column:1; grid-row:1; font-size:20px; }
+  .focus-assist.fa-three-stage .fa-capture-hint { grid-column:1; grid-row:2 / span 2; font-size:12px; }
+  .focus-assist.fa-three-stage .fa-car-check { grid-column:2; grid-row:1; justify-content:center; }
+  .focus-assist.fa-three-stage .fa-quality { grid-column:2; grid-row:2; gap:7px; }
+  .focus-assist.fa-three-stage .fa-confirm { grid-column:2; grid-row:3; }
+  .focus-assist.fa-three-stage .fa-capture-controls { grid-column:3; grid-row:1 / span 3; gap:10px; }
+  .focus-assist.fa-three-stage .fa-guide-region { top:calc(50% + 20px); height:calc(100% - 105px); }
+  .focus-assist.fa-three-stage .fa-stage-pair { height:185px; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-result { grid-template-columns:1fr 1fr; align-items:center; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-pair-photos { grid-column:2; grid-row:1 / span 3; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-pair-photos img { height:62px; }
+  .focus-assist.fa-three-stage .fa-stage-next { height:185px; gap:6px; }
+  .focus-assist.fa-three-stage .fa-stage-next h1 { font-size:21px; }
+  .focus-assist.fa-three-stage .fa-stage-next .fa-primary { min-height:38px; }
+  .focus-assist.fa-three-stage .fa-stage-next .fa-review-link { display:none; }
+  .focus-assist.fa-three-stage .fa-stage-next .fa-angle-progress span { font-size:9px; max-width:80px; }
+}
+.focus-assist.fa-three-stage .fa-sheet { color-scheme:light; }
+/* Latest reference: capture stays minimal; route belongs under the completed photos. */
+.focus-assist.fa-three-stage .fa-stage-capture { height:196px; gap:12px; padding-top:18px; }
+.focus-assist.fa-three-stage .fa-stage-capture h1 { font-size:25px; }
+.focus-assist.fa-three-stage .fa-quality { gap:24px; margin:6px 0 2px; }
+.focus-assist.fa-three-stage .fa-quality span { font-size:12px; gap:6px; }
+.focus-assist.fa-three-stage .fa-quality .pass svg { width:20px; height:20px; }
+.focus-assist.fa-three-stage .fa-capture-controls { display:flex; justify-content:center; width:100%; max-width:none; }
+.focus-assist.fa-three-stage .fa-shutter { width:64px; height:64px; }
+.focus-assist.fa-three-stage .fa-arm { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); padding:8px 14px; border-radius:24px; background:#10223ae6; border:1px solid #ffffff70; color:white; font-size:12px; font-weight:650; white-space:nowrap; }
+.focus-assist.fa-three-stage .fa-header-actions { position:relative; display:flex; justify-content:flex-end; }
+.focus-assist.fa-three-stage .fa-options { position:absolute; top:44px; right:0; }
+.focus-assist.fa-three-stage .fa-options summary { list-style:none; cursor:pointer; font-size:10px; background:#10223acc; color:white; padding:7px 6px; border-radius:14px; min-height:28px; text-align:center; }
+.focus-assist.fa-three-stage .fa-options summary::-webkit-details-marker { display:none; }
+.focus-assist.fa-three-stage .fa-options > div { position:absolute; right:0; top:34px; min-width:145px; display:grid; padding:6px; border:1px solid #dce3ee; border-radius:12px; background:white; color:#10223a; box-shadow:0 6px 22px #0003; }
+.focus-assist.fa-three-stage .fa-options button { display:block; min-height:40px; padding:10px 12px; font-size:13px; text-align:left; border-radius:8px; }
+.focus-assist.fa-three-stage .fa-options button:hover { background:#eef3ff; }
+.focus-assist.fa-three-stage .fa-stage-pair { height:344px; max-height:58dvh; }
+.focus-assist.fa-three-stage .fa-result { gap:9px; }
+.focus-assist.fa-three-stage .fa-pair-photos img { height:88px; }
+.focus-assist.fa-three-stage .fa-retake-link { color:var(--fa-blue); font-weight:650; font-size:15px; min-height:28px; }
+.focus-assist.fa-three-stage .fa-angle-progress { margin-top:6px; }
+.focus-assist.fa-three-stage .fa-retake-picker { margin:0; padding:8px; width:100%; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; border:1px solid #cfdaed; border-radius:10px; }
+.focus-assist.fa-three-stage .fa-retake-picker legend { font-size:11px; color:#5d6c83; padding:0 4px; }
+.focus-assist.fa-three-stage .fa-retake-picker button { font-size:11px; padding:8px; border-radius:8px; color:var(--fa-blue); background:#edf3ff; }
+.focus-assist.fa-three-stage .fa-stage-pair:has(.fa-retake-picker) { height:420px; max-height:58dvh; }
+.focus-assist.fa-three-stage .fa-brief-saved { height:128px; }
+@media (max-width:360px) and (orientation:portrait) { .focus-assist.fa-three-stage .fa-stage-capture { height:190px; gap:9px; } .focus-assist.fa-three-stage .fa-stage-pair { height:330px; } .focus-assist.fa-three-stage .fa-stage-capture h1 { font-size:23px; } }
+@media (orientation:landscape) and (max-height:600px) { .focus-assist.fa-three-stage .fa-stage-capture { height:122px; display:grid; grid-template-columns:1fr 1fr; align-content:center; align-items:center; gap:4px 20px; } .focus-assist.fa-three-stage .fa-stage-capture h1 { grid-column:1; grid-row:1; font-size:21px; } .focus-assist.fa-three-stage .fa-capture-hint { grid-column:1; grid-row:2; } .focus-assist.fa-three-stage .fa-quality { grid-column:1; grid-row:3; margin:2px 0; } .focus-assist.fa-three-stage .fa-capture-controls { grid-column:2; grid-row:1 / span 3; } .focus-assist.fa-three-stage .fa-stage-pair { height:185px; max-height:55dvh; } .focus-assist.fa-three-stage .fa-stage-pair .fa-result { grid-template-columns:1fr 1fr; gap:5px 18px; } .focus-assist.fa-three-stage .fa-stage-pair .fa-result > :not(.fa-pair-photos) { grid-column:1; } .focus-assist.fa-three-stage .fa-stage-pair .fa-pair-photos { grid-column:2; grid-row:1 / span 4; } .focus-assist.fa-three-stage .fa-stage-pair .fa-angle-progress { grid-column:1 / span 2 !important; } .focus-assist.fa-three-stage .fa-stage-pair .fa-pair-photos img { height:65px; } .focus-assist.fa-three-stage .fa-stage-pair:has(.fa-retake-picker) { height:215px; } }
+@media (orientation:landscape) and (max-height:600px) {
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-result { gap:5px 18px; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-upload-state { grid-column:1; grid-row:2; justify-self:start; max-width:calc(100% - 60px); text-align:left; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-retake-link { grid-column:1; grid-row:2; justify-self:end; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-primary { grid-column:1; grid-row:3; min-height:36px; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-pair-photos { grid-column:2; grid-row:1 / span 3; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-angle-progress { grid-row:4; }
+  .focus-assist.fa-three-stage .fa-stage-pair .fa-retake-picker { grid-column:1 / span 2 !important; grid-row:4; }
+  .focus-assist.fa-three-stage .fa-stage-pair:has(.fa-retake-picker) .fa-angle-progress { grid-row:5; }
+}
+.focus-assist.fa-three-stage .fa-on-camera-saved span { display:none; }
+/* Safe-area space grows the current stage, rather than shrinking its usable controls. */
+.focus-assist.fa-three-stage .fa-top { padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); }
+.focus-assist.fa-three-stage .fa-guide-region { left:max(16px,env(safe-area-inset-left)); right:max(16px,env(safe-area-inset-right)); }
+.focus-assist.fa-three-stage .fa-stage-capture { height:calc(196px + env(safe-area-inset-bottom)); }
+.focus-assist.fa-three-stage .fa-stage-pair { height:calc(344px + env(safe-area-inset-bottom)); }
+.focus-assist.fa-three-stage .fa-sheet { padding-left:max(20px,env(safe-area-inset-left)); padding-right:max(20px,env(safe-area-inset-right)); }
+@media (max-width:360px) and (orientation:portrait) { .focus-assist.fa-three-stage .fa-stage-capture { height:calc(190px + env(safe-area-inset-bottom)); } .focus-assist.fa-three-stage .fa-stage-pair { height:calc(330px + env(safe-area-inset-bottom)); max-height:64dvh; } .focus-assist.fa-three-stage .fa-result { gap:6px; } .focus-assist.fa-three-stage .fa-pair-photos img { height:68px; } }
+@media (orientation:landscape) and (max-height:600px) { .focus-assist.fa-three-stage .fa-stage-capture { height:calc(122px + env(safe-area-inset-bottom)); } .focus-assist.fa-three-stage .fa-stage-pair { height:calc(185px + env(safe-area-inset-bottom)); } }
+@media (orientation:landscape) and (max-height:600px) { .focus-assist.fa-three-stage .fa-stage-pair { height:calc(196px + env(safe-area-inset-bottom)); max-height:58dvh; } }
+.focus-assist.fa-three-stage .fa-angle-progress span { font-size:10.5px; line-height:1.2; max-width:42px; }
+
+/* Landscape capture uses a side dock, so the viewfinder keeps the screen's height.
+   The measured live viewport still drives detector and saved-photo crop geometry. */
+@media (orientation:landscape) and (max-height:600px) {
+  .focus-assist.fa-three-stage[data-ui-stage=capture] { --fa-dock-width:clamp(204px,27vw,260px); }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-live { inset:0 calc(var(--fa-dock-width) + env(safe-area-inset-right)) 0 0; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-top { right:calc(var(--fa-dock-width) + env(safe-area-inset-right)); padding-top:max(12px,env(safe-area-inset-top)); padding-left:max(16px,env(safe-area-inset-left)); padding-right:14px; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-heading strong { font-size:17px; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-stage-capture {
+    inset:0 0 0 auto; width:calc(var(--fa-dock-width) + env(safe-area-inset-right));
+    height:100%; max-height:100%; border-radius:22px 0 0 22px;
+    padding:max(20px,env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) 18px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px;
+  }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-stage-capture h1 { font-size:22px; line-height:1.16; overflow-wrap:anywhere; flex-shrink:0; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-capture-hint { font-size:13px; line-height:1.4; flex-shrink:0; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-quality { flex-direction:column; align-items:flex-start; gap:10px; margin:4px 0; flex-shrink:0; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-capture-controls { margin-top:8px; flex-shrink:0; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-shutter { width:72px; height:72px; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-guide-region { left:max(20px,env(safe-area-inset-left)); right:20px; top:calc(50% + 20px); height:calc(100% - 152px); bottom:auto; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-guide-region[data-shot=CHASSIS_NUMBER],
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-guide-region[data-shot=ODOMETER] { height:30%; top:55%; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-arm { bottom:max(16px,env(safe-area-inset-bottom)); }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-simulation { left:calc((100% - var(--fa-dock-width) - env(safe-area-inset-right))/2); top:86px; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-camera-status { bottom:max(10px,env(safe-area-inset-bottom)); }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-example-in-camera { top:100px; max-height:calc(100% - 160px); }
+}
+@media (orientation:landscape) and (max-height:340px) {
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-stage-capture { gap:7px; padding-top:12px; padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-stage-capture h1 { font-size:19px; }
+  .focus-assist.fa-three-stage[data-ui-stage=capture] .fa-shutter { width:60px; height:60px; }
+}
+
+/* Photo review is a portrait document, even when the phone is held sideways.
+   Keep the video mounted behind it to preserve the evidence stream. */
+  .focus-assist.fa-three-stage[data-ui-stage=pair] { background:#edf1f7; overflow-y:auto; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-live { inset:0; visibility:hidden; pointer-events:none; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-top { position:relative; max-width:440px; margin:0 auto; padding:12px 16px; color:#10141e; background:none; z-index:5; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-heading strong { font-size:16px; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-close,
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-voice { color:#334155; background:#e0e6ef; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-options { display:none; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-simulation { position:relative; top:auto; left:auto; transform:none; width:fit-content; margin:0 auto 10px; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair,
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair:has(.fa-retake-picker) {
+    position:relative; inset:auto; width:calc(100% - max(16px,env(safe-area-inset-left)) - max(16px,env(safe-area-inset-right)));
+    max-width:440px; height:auto; min-height:0; max-height:none; margin:0 auto max(20px,env(safe-area-inset-bottom));
+    padding:22px 20px; border-radius:24px; overflow:visible;
+  }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair .fa-result { display:flex; flex-direction:column; gap:14px; width:100%; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair h1 { font-size:25px; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair .fa-pair-photos { width:100%; gap:12px; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair .fa-pair-photos > div { max-width:none; flex:1; min-width:0; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair .fa-pair-photos img { height:120px; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair .fa-upload-state { max-width:none; text-align:center; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-stage-pair .fa-primary { min-height:48px; }
+  .focus-assist.fa-three-stage[data-ui-stage=pair] .fa-angle-progress { margin-top:6px; }
+
+/* Full-screen camera with floating setup guidance. No panel reserves video space.
+   Confirmation collapses setup copy; the current blocking/capture status stays visible. */
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-live { inset:0; }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-top { position:absolute; inset:0 0 auto; max-width:none; padding: max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left)); }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-heading strong { font-size:17px; }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-simulation { position:absolute; top:88px; left:50%; transform:translateX(-50%); margin:0; }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-stage-capture {
+  position:absolute; inset:auto max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  width:auto; max-width:420px; height:auto; min-height:0; max-height:calc(100dvh - 235px); margin:0 auto;
+  padding:0; border:0; border-radius:20px; display:flex; flex-direction:column; gap:10px;
+  background:transparent; box-shadow:none; color:white; overflow-y:auto;
+}
+.focus-assist.fa-immersive .fa-capture-copy { width:100%; padding:14px 18px; display:flex; flex-direction:column; align-items:center; gap:10px; border:1px solid #ffffff30; border-radius:20px; background:#303238dc; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
+.focus-assist.fa-immersive .fa-stage-capture h1 { color:white; font-size:20px; line-height:1.25; letter-spacing:-.02em; }
+.focus-assist.fa-immersive .fa-stage-capture p { color:#edf0f5; font-size:13px; }
+.focus-assist.fa-immersive .fa-quality { flex-direction:row; justify-content:center; align-items:center; gap:18px; margin:0; }
+.focus-assist.fa-immersive .fa-quality span { color:#d6dbe5; font-size:12px; }
+.focus-assist.fa-immersive .fa-quality .pass { color:white; }
+.focus-assist.fa-immersive .fa-quality .pass svg { color:#80f5ad; border-color:#80f5ad; }
+.focus-assist.fa-immersive .fa-arm { position:static; transform:none; white-space:normal; min-height:44px; padding:10px 16px; background:#ffffff20; color:white; border:1px solid #ffffff65; border-radius:24px; font-size:13px; }
+.focus-assist.fa-immersive .fa-stage-capture .fa-capture-controls { position:fixed; bottom:max(22px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:76px; margin:0; }
+.focus-assist.fa-immersive .fa-stage-capture .fa-shutter { width:70px; height:70px; background:#ffffff26; border:4px solid white; outline:1px solid #ffffff70; color:white; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.focus-assist.fa-immersive .fa-stage-capture .fa-shutter:disabled { background:#252b3580; opacity:.65; }
+.focus-assist.fa-immersive .fa-stage-capture .fa-guide { color:white; background:#303238dc; padding:8px 16px; border-radius:20px; }
+.focus-assist.fa-immersive[data-auto-active=true] .fa-capture-hint,
+.focus-assist.fa-immersive[data-auto-active=true] .fa-quality { display:none; }
+.focus-assist.fa-immersive[data-auto-active=true] .fa-capture-copy { width:fit-content; max-width:100%; padding:10px 16px; border-radius:24px; }
+.focus-assist.fa-immersive[data-auto-active=true] .fa-stage-capture h1 { font-size:16px; }
+.focus-assist.fa-immersive .fa-stage-capture .fa-alert { color:#fff0dc !important; padding:10px 14px; border-radius:12px; background:#542d14ed; }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-guide-region { left:max(18px,env(safe-area-inset-left)); right:max(18px,env(safe-area-inset-right)); top:45%; height:min(51%,calc((100vw - 36px)*1.05)); bottom:auto; }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-guide-region[data-shot=CHASSIS_NUMBER],
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-guide-region[data-shot=ODOMETER] { height:26%; top:42%; }
+.focus-assist.fa-immersive[data-ui-stage=capture] .fa-camera-status { top:auto; bottom:calc(94px + env(safe-area-inset-bottom)); }
+@media (orientation:landscape) and (max-height:600px) {
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-stage-capture { left:max(18px,env(safe-area-inset-left)); right:110px; bottom:max(18px,env(safe-area-inset-bottom)); max-width:340px; max-height:calc(100dvh - 112px); margin:0; padding:0; }
+  .focus-assist.fa-immersive .fa-capture-copy { padding:12px 16px; gap:8px; }
+  .focus-assist.fa-immersive .fa-stage-capture h1 { font-size:18px; }
+  .focus-assist.fa-immersive .fa-stage-capture .fa-capture-controls { left:auto; right:max(22px,env(safe-area-inset-right)); top:50%; bottom:auto; transform:translateY(-50%); }
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-guide-region { left:max(20px,env(safe-area-inset-left)); right:max(112px,calc(env(safe-area-inset-right) + 90px)); top:calc(50% + 12px); height:calc(100% - 132px); }
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-guide-region[data-shot=CHASSIS_NUMBER],
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-guide-region[data-shot=ODOMETER] { height:30%; top:50%; }
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-camera-status { bottom:max(18px,env(safe-area-inset-bottom)); left:auto; right:130px; }
+}
+@media (orientation:landscape) and (max-height:600px) {
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-quality { flex-direction:row; gap:14px; }
+  .focus-assist.fa-immersive[data-ui-stage=capture] .fa-stage-capture h1 { font-size:18px; }
+  .focus-assist.fa-immersive[data-ui-stage=capture][data-auto-active=true] .fa-stage-capture h1 { font-size:16px; }
+}
+/* One uninterrupted camera journey; saved acknowledgements stay compact. */
+.focus-assist.fa-immersive .fa-route-status { position:absolute; z-index:3; top:104px; left:50%; transform:translateX(-50%); max-width:calc(100% - 40px); padding:6px 10px; border-radius:14px; background:#303238e8; color:#fff2d4; font-size:11px; line-height:1.35; text-align:center; }
+.focus-assist.fa-immersive .fa-route-status[data-blocked=true] { background:#643b16ed; }
+.focus-assist.fa-immersive .fa-route-status button { display:block; margin:6px auto 0; min-height:44px; padding:8px 16px; border:1px solid #ffffff80; border-radius:22px; background:#ffffff20; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.focus-assist.fa-immersive .fa-on-camera-saved { pointer-events:none; }
+.focus-assist.fa-immersive .fa-stage-capture .fa-capture-copy { max-width:100%; }
+.focus-assist.fa-immersive .fa-nav-arrows { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:6px 0; }
+.focus-assist.fa-immersive .fa-nav-arrows span { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; color:#9ba4b2; background:#ffffff12; }
+.focus-assist.fa-immersive .fa-nav-arrows .aligned { color:#092317; background:#7ef0ab; }

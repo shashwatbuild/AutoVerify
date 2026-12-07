@@ -1,0 +1,40 @@
+# Render Blueprint. New > Blueprint > pick this repo. Secrets marked generateValue are created by Render.
+services:
+  - type: web
+    name: motor-self-inspection
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free                # free: 512 MB RAM, sleeps after 15 min idle, no disk. For a paid always-on copy use plan: standard + a disk.
+    healthCheckPath: /api/health
+    autoDeploy: true          # every push to main redeploys
+    envVars:
+      - key: PS03_ENV
+        value: staging        # real secrets required, demo reviewer accounts OFF, customer demo (on-screen OTP) ON
+      - key: PS03_DEMO_MODE
+        value: "1"
+      - key: PS03_OPEN_REVIEWER
+        value: "1"            # demo: /review opens without a password. Remove this line (or set 0) to require the seeded reviewer login again.
+      - key: PS03_SEED_REVIEW_DEMO
+        value: "1"            # demo: two cases always wait for a reviewer decision (re-created after every restart)
+      - key: PS03_DATA_DIR
+        value: /tmp/ps03-data   # free plan has no disk: data resets on every restart or deploy (demo cases and the reviewer account are re-created)
+      - key: PS03_VISION_WORKERS
+        value: "1"              # keep memory low on 512 MB
+      - key: PS03_PUBLIC_BASE_URL
+        sync: false           # https://<your-service>.onrender.com (shown in the dashboard after the first deploy)
+      - key: PS03_SIGNING_SECRET
+        generateValue: true
+      - key: PS03_REVIEWER_TOKEN
+        generateValue: true
+      - key: PS03_FRAUD_TOKEN
+        generateValue: true
+      - key: PS03_INSURER_KEY
+        generateValue: true
+      - key: PS03_WEBHOOK_SECRET
+        generateValue: true
+      - key: PS03_SEED_REVIEWER_EMAIL
+        sync: false           # you type these in the Render dashboard; they are never stored in git
+      - key: PS03_SEED_REVIEWER_PASSWORD
+        sync: false
+      - key: PS03_SEED_REVIEWER_NAME
+        value: Reviewer

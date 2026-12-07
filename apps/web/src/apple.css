@@ -1,0 +1,57 @@
+/* Final polish for the customer app: one button style, one card style, calm motion.
+   Imported last in Guided.tsx, so it settles the differences between the older stylesheets. */
+.g-app { --brand: #1e4fd6; --brand-deep: #173fb0; --hair: rgba(23, 45, 95, .09); --spring: cubic-bezier(.22, 1.2, .36, 1); --ease: cubic-bezier(.2, .8, .2, 1); }
+
+/* ---- buttons ---- */
+html body .g-app .g-btn { height: 54px; border: 0 !important; border-radius: 999px !important; color: #fff;
+  background: linear-gradient(180deg, #2b62ea, var(--brand)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 8px 20px -8px rgba(30, 79, 214, .55) !important;
+  transition: transform .35s var(--spring), box-shadow .25s var(--ease), filter .2s, opacity .2s; }
+@media (hover: hover) { html body .g-app .g-btn:not(:disabled):hover { filter: brightness(1.06); transform: translateY(-1px); } }
+html body .g-app .g-btn:not(:disabled):active { transform: scale(.965); transition-duration: .08s; filter: brightness(.95); }
+html body .g-app .g-btn.ghost { background: rgba(30, 79, 214, .09) !important; color: var(--brand-deep) !important; box-shadow: none !important; }
+html body .g-app .g-btn.danger { background: rgba(255, 59, 48, .09) !important; color: #d70015 !important; box-shadow: none !important; }
+html body .g-app .g-btn:disabled { background: #e6eaf3 !important; color: #97a0b5 !important; box-shadow: none !important; opacity: 1; }
+html body .g-app .g-link { transition: opacity .15s; } html body .g-app .g-link:active { opacity: .45; }
+
+/* small round controls: back, account, language */
+html body .g-app :is(.g-back, .account-icon, .language-trigger) { transition: transform .35s var(--spring), filter .2s; }
+html body .g-app :is(.g-back, .account-icon, .language-trigger):active { transform: scale(.9); transition-duration: .08s; }
+html body .g-app .account-icon { background: linear-gradient(180deg, #2b62ea, var(--brand)) !important; box-shadow: 0 6px 14px -6px rgba(30, 79, 214, .6) !important; }
+
+/* ---- cards and rows ---- */
+html body .g-app :is(.g-card, .g-list li, .g-checks, .g-find, .lp-steps) { border: 1px solid var(--hair) !important;
+  box-shadow: 0 1px 2px rgba(23, 45, 95, .04), 0 12px 32px -18px rgba(23, 45, 95, .18) !important; }
+html body .g-app .g-list li { transition: transform .35s var(--spring), background .25s, border-color .25s; }
+html body .g-app .g-list li:active { transform: scale(.985); }
+html body .g-app .g-list li:has(input:checked) { border-color: rgba(30, 79, 214, .35) !important; }
+html body .g-app .g-list li:has(input:checked) .g-box { background: var(--brand); border-color: var(--brand); animation: ap-tick .4s var(--spring); }
+html body .g-app .lp-steps { background: rgba(255, 255, 255, .82); }
+html body .g-app .lp-steps::before { color: var(--brand); }
+html body .g-app .g-screen.lp .g-hero.login h1 em.lp-blue { color: var(--brand); }
+html body .g-app .g-input { border: 1px solid transparent; transition: border-color .2s, box-shadow .2s, background .2s; }
+html body .g-app .g-input:focus-within { background: #fff; border-color: rgba(30, 79, 214, .5); box-shadow: 0 0 0 4px rgba(30, 79, 214, .12); }
+
+/* ---- motion: each screen's blocks rise in one after another ----
+   Zero specificity (:where) so a block that already has its own animation keeps it; "backwards" leaves no transform behind,
+   so sticky headers and footers behave normally afterwards. */
+html body .g-app .g-screen { animation: none; }
+:where(.g-app .g-screen > :not(.g-nav, .motor-login-brand)) { animation: ap-rise .62s cubic-bezier(.2, .8, .2, 1) backwards; }
+:where(.g-app .g-screen > :nth-child(2)) { animation-delay: .04s; }
+:where(.g-app .g-screen > :nth-child(3)) { animation-delay: .1s; }
+:where(.g-app .g-screen > :nth-child(4)) { animation-delay: .16s; }
+:where(.g-app .g-screen > :nth-child(5)) { animation-delay: .22s; }
+:where(.g-app .g-screen > :nth-child(n + 6)) { animation-delay: .28s; }
+.g-app :is(.lp-steps, .g-list, .g-steps) > li { animation: ap-rise .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+.g-app :is(.lp-steps, .g-list, .g-steps) > li:nth-child(1) { animation-delay: .18s; }
+.g-app :is(.lp-steps, .g-list, .g-steps) > li:nth-child(2) { animation-delay: .25s; }
+.g-app :is(.lp-steps, .g-list, .g-steps) > li:nth-child(3) { animation-delay: .32s; }
+.g-app :is(.lp-steps, .g-list, .g-steps) > li:nth-child(4) { animation-delay: .39s; }
+.g-app :is(.lp-steps, .g-list, .g-steps) > li:nth-child(n + 5) { animation-delay: .46s; }
+
+@keyframes ap-rise { from { opacity: 0; transform: translateY(14px) scale(.99); } }
+@keyframes ap-tick { 0% { transform: scale(.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .g-app *, .g-app *::before, .g-app *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

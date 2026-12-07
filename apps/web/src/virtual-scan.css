@@ -1,0 +1,76 @@
+.vs-root { position: relative; width: 100%; background: linear-gradient(180deg, #f6f8ff 0%, #e8eefb 100%); }
+.vs-stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+.vs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.vs-top { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; gap: 12px; z-index: 3; }
+html body .g-app .vs-icon, html body .g-app .vs-skip { flex: none; height: 40px; min-width: 40px; border-radius: 20px; border: 1px solid #dbe3f4; background: #ffffffd9; backdrop-filter: blur(10px); color: #1f2a44; display: grid; place-items: center; font: 600 13px/1 inherit; padding: 0 14px; cursor: pointer; }
+.vs-icon { padding: 0; }
+.vs-prog { flex: 1; height: 6px; border-radius: 3px; background: #d6def0; overflow: hidden; }
+.vs-prog i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #a8efc8, #5fcf93); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.vs-card { position: absolute; left: 16px; right: 16px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 2; display: grid; gap: 4px; padding: 16px 18px; border-radius: 20px; background: #ffffffe6; backdrop-filter: blur(14px); border: 1px solid #dbe3f4; box-shadow: 0 10px 30px #1b2c5a1f; color: #1f2a44; animation: vs-rise .45s cubic-bezier(.2,.8,.2,1) both; transition: opacity .3s, transform .3s; }
+.vs-card.gone { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.vs-card b { font-size: 20px; font-weight: 650; letter-spacing: -.3px; } .vs-card span:not(.vs-step) { font-size: 14px; line-height: 1.45; color: #5b6783; }
+.vs-step { font: 600 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; color: #5fcf93; }
+@keyframes vs-rise { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.vs-reticle { position: absolute; left: 50%; top: 46%; width: 150px; height: 150px; margin: -75px 0 0 -75px; z-index: 1; pointer-events: none; animation: vs-pulse 2.2s ease-in-out infinite; }
+.vs-reticle i { position: absolute; width: 26px; height: 26px; border: 2.5px solid #9deec2; box-shadow: 0 0 8px #9deec299; border-radius: 4px; opacity: .95; }
+.vs-reticle i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; } .vs-reticle i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.vs-reticle i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; } .vs-reticle i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+@keyframes vs-pulse { 50% { transform: scale(1.08); opacity: .6; } }
+.vs-hint { position: absolute; left: 0; right: 0; bottom: calc(150px + env(safe-area-inset-bottom)); text-align: center; z-index: 2; font: 600 13px/1 inherit; color: #5fcf93; animation: vs-bob 1.6s ease-in-out infinite; pointer-events: none; }
+@keyframes vs-bob { 50% { transform: translateY(6px); } }
+.vs-load { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 24px; background: linear-gradient(180deg, #f6f8ff, #e8eefb); color: #1f2a44; }
+.vs-load b { font-size: 20px; } .vs-load span { color: #5b6783; font-size: 14px; } .vs-bar { width: 220px; height: 6px; border-radius: 3px; background: #d6def0; overflow: hidden; } .vs-bar i { display: block; height: 100%; background: #5fcf93; transition: width .25s; }
+.vs-submit { position: absolute; left: 16px; right: 16px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 3; display: grid; gap: 8px; padding: 18px; border-radius: 22px; background: #ffffffef; backdrop-filter: blur(14px); border: 1px solid #cfdbf6; box-shadow: 0 14px 40px #1b2c5a33; color: #1f2a44; opacity: 0; transform: translateY(30px) scale(.94); pointer-events: none; transition: opacity .35s, transform .5s cubic-bezier(.2,1.3,.4,1); }
+.vs-submit.on { opacity: 1; transform: none; pointer-events: auto; }
+.vs-submit b { font-size: 21px; font-weight: 650; } .vs-submit span { font-size: 14px; color: #5b6783; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .vs-reticle, .vs-hint { animation: none; } }
+
+html body .g-app .vs-icon, html body .g-app .vs-skip { color: #1f2a44; box-shadow: none; }
+html body .g-app .vs-submit .g-btn, html body .g-app .vs-load .g-btn { width: 100%; height: 52px; border: 0; border-radius: 26px; background: linear-gradient(135deg, #5b9cff, #3a63f0) !important; color: #fff !important; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 20px #3a63f040; cursor: pointer; }
+
+.vs-canvas.grab { cursor: grab; touch-action: none; } .vs-canvas.grab:active { cursor: grabbing; }
+html body .g-app .vs-ghost { height: 44px; border: 0; background: transparent; color: #3a63f0; font-weight: 600; font-size: 14px; cursor: pointer; }
+.vs-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.vs-steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #8a96b0; transition: color .3s; }
+.vs-steps li i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #cfd8ee; box-sizing: border-box; flex: none; transition: all .3s; }
+.vs-steps li.now { color: #1f2a44; } .vs-steps li.now i { border-color: #5fcf93; border-top-color: transparent; animation: vs-spin .8s linear infinite; }
+.vs-steps li.done { color: #1f2a44; } .vs-steps li.done i { background: #5fcf93; border-color: #5fcf93; }
+@keyframes vs-spin { to { transform: rotate(360deg); } }
+.vs-sheet { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 3; display: grid; gap: 10px; padding: 16px; border-radius: 22px; background: #fffffff2; backdrop-filter: blur(14px); border: 1px solid #cfdbf6; box-shadow: 0 14px 40px #1b2c5a33; color: #1f2a44; animation: vs-rise .5s cubic-bezier(.2,.8,.2,1) both; max-height: 56dvh; overflow: auto; }
+.vs-sheet-head { display: flex; align-items: center; justify-content: space-between; } .vs-sheet-head b { font-size: 19px; font-weight: 650; }
+.vs-demo { font: 700 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #9a5b00; background: #fff1d6; border-radius: 100px; padding: 6px 10px; }
+.vs-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: #6b7692; }
+.vs-finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html body .g-app .vs-finds button { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid #e1e7f5; background: #f7f9ff; color: #1f2a44; cursor: pointer; font: inherit; box-shadow: none; }
+html body .g-app .vs-finds button.on { border-color: #3a63f0; background: #eaf0ff; }
+.vs-pin { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #f59e0b; color: #fff; font: 700 13px/1 system-ui; box-shadow: 0 0 0 3px #fff; } .vs-pin.mod { background: #e5484d; }
+.vs-find { display: grid; gap: 2px; } .vs-find b { font-size: 14px; font-weight: 600; } .vs-find em { font-style: normal; font-size: 12px; color: #6b7692; }
+.vs-drag { font-size: 12px; color: #3a63f0; text-align: center; }
+html body .g-app .vs-sheet .g-btn { width: 100%; height: 50px; border: 0; border-radius: 25px; background: linear-gradient(135deg, #5b9cff, #3a63f0) !important; color: #fff !important; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+
+.vs-sheet { gap: 8px; padding: 14px; max-height: 44dvh; }
+.vs-note { font-size: 11.5px; }
+.vs-finds { grid-template-columns: 1fr 1fr; gap: 8px; }
+html body .g-app .vs-finds button { padding: 8px 10px; gap: 8px; align-items: flex-start; }
+.vs-pin { width: 24px; height: 24px; font-size: 12px; margin-top: 1px; }
+.vs-find b { font-size: 14px; } .vs-find em { font-size: 11.5px; line-height: 1.3; }
+html body .g-app .vs-sheet .vs-ghost { height: 30px; }
+.vs-drag { font-size: 11.5px; line-height: 1.35; }
+html body .g-app .vs-sheet .g-btn { height: 46px; }
+
+.vs-sheet { max-height: 48dvh; } html body .g-app .vs-sheet .vs-ghost { height: 26px; } .vs-sheet-head b { font-size: 17px; }
+
+.vs-count { font: 700 12px/1 system-ui, sans-serif; color: #1f4fe0; background: #e4edff; border-radius: 100px; padding: 6px 10px; }
+.vs-sent { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 28px; background: linear-gradient(180deg, #f6f8ff, #e8eefb); color: #1f2a44; animation: vs-rise .4s cubic-bezier(.2,.8,.2,1) both; }
+.vs-sent b { font-size: 26px; font-weight: 650; letter-spacing: -.5px; } .vs-sent span { font-size: 16px; line-height: 1.45; color: #3d4760; max-width: 300px; } .vs-sent small { color: #6b7692; }
+.vs-sent-ring { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #dff5e6; color: #1f9d55; }
+html body .g-app .vs-sent .g-btn { width: min(320px, 100%); height: 50px; border: 0; border-radius: 25px; background: linear-gradient(135deg, #5b9cff, #3a63f0) !important; color: #fff !important; font-weight: 600; cursor: pointer; margin-top: 6px; }
+
+.vs-retakes { display: grid; gap: 8px; padding: 12px; border-radius: 16px; background: #fff5e6; border: 1px solid #f1d4a4; }
+.vs-retakes > b { font-size: 14px; color: #9a5b00; }
+.vs-retake { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vs-retake div { display: grid; gap: 2px; min-width: 0; } .vs-retake span { font-size: 14px; font-weight: 600; color: #1f2a44; } .vs-retake em { font-style: normal; font-size: 12px; line-height: 1.35; color: #6b5a3a; }
+html body .g-app .vs-retake button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: #e08a1e; color: #fff; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; box-shadow: none; }
+html body .g-app .vs-sheet .g-btn:disabled { background: #e4e7ee !important; color: #7b8498 !important; box-shadow: none; }
+.vs-sheet-head { order: -3; } .vs-note { order: -2; } .vs-retakes { order: -1; }
+.vs-sheet:has(.vs-retakes) { max-height: 60dvh; }

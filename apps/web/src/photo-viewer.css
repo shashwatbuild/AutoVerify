@@ -1,0 +1,39 @@
+/* Photo viewer + report photo. Scoped to .pv and .rvp so no other screen changes. */
+.pv { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #0d0c22f2; color: #fff; display: none; flex-direction: column; overflow: hidden; font: inherit; }
+.pv[open] { display: flex; }
+.pv::backdrop { background: #0d0c22; }
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 8px 18px; flex: none; }
+.pv-head b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog.pv .pv-close, dialog.pv .pv-bar button { width: auto; flex: 0 0 auto; box-shadow: none; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border: 0; border-radius: 22px; background: #ffffff1f; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+dialog.pv .pv-close { width: 44px; padding: 0; border-radius: 50%; }
+dialog.pv .pv-bar button:disabled { opacity: .4; cursor: default; }
+dialog.pv .pv-bar button[aria-pressed="false"] { background: #ffffff12; }
+.pv button:focus-visible { outline: 3px solid #8c7efa; outline-offset: 2px; }
+.pv-stage { position: relative; flex: 1 1 auto; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.pv-content { position: relative; flex: none; transform-origin: center; will-change: transform; }
+.pv-content img { display: block; width: 100%; height: 100%; object-fit: fill; -webkit-user-drag: none; pointer-events: none; }   /* the box already has the photo's own proportions */
+.pv-loading, .pv-error { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: #ffffffcc; margin: 0; }
+dialog.pv .pv-mark { min-height: 0; min-width: 0; position: absolute; padding: 0; background: #ff3b3026; border: calc(2px * var(--inv, 1)) solid #f34430; border-radius: calc(3px * var(--inv, 1)); cursor: pointer; }
+dialog.pv .pv-mark.review { border-style: dashed; }
+dialog.pv .pv-mark.on { background: #ff3b3047; box-shadow: 0 0 0 calc(2px * var(--inv, 1)) #fff; }
+dialog.pv .pv-mark i { position: absolute; left: 0; top: 0; transform: translate(-30%, -30%) scale(var(--inv, 1)); transform-origin: center; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 11px; background: #f34430; color: #fff; font: 600 12px/1 inherit; font-style: normal; }
+.pv-info { flex: none; margin: 0; padding: 8px 18px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13px; background: #ffffff14; }
+.pv-info em { flex-basis: 100%; font-size: 12px; color: #ffffffb3; font-style: normal; }
+.pv-bar { flex: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 12px); }
+
+/* Report photo: reserves the photo's own proportions (so nothing jumps), never stretches, never crops. Markers live in the same box as the image. */
+.rvp { --rvp-ar: var(--ar, 1.3333); position: relative; margin-inline: auto; width: min(100%, calc(var(--rvp-max, 68dvh) * var(--rvp-ar))); aspect-ratio: var(--rvp-ar); background: #e7ebf2; border-radius: inherit; overflow: hidden; }
+.rvp.rv-photo { aspect-ratio: var(--rvp-ar); }
+.rvp > img, .rvp.rv-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; pointer-events: none; -webkit-user-drag: none; }   /* the box has the photo's own proportions, so fill never distorts */
+.rvp-state { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 10px; text-align: center; font-size: 13px; color: #5b6676; }
+div.rvp .rvp-state button { width: auto; border: 0; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #3a63f0; color: #fff; font: inherit; cursor: pointer; }
+.rvp-num { position: absolute; transform: translate(-30%, -30%); min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #f34430; color: #fff; font: 600 11px/1 inherit; font-style: normal; pointer-events: none; }
+.rvp-box { position: absolute; border: 2px solid #f34430aa; background: #ff3b301f; border-radius: 3px; pointer-events: none; }
+/* Small thumbnails in lists keep a square, letterboxed frame: an old narrow-strip photo cannot become a sliver. */
+.dm-row .rvp, .ir-row .rvp { --rvp-ar: 1; }
+.dm-row .rvp.rv-photo > img, .ir-row .rvp.rv-photo > img { object-fit: contain; inset: 0; }
+
+/* Damage labels sit BELOW the photo, not on it: they must not cover evidence. */
+.dm .dm-card .dm-tags { position: static; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 6px 4px; }
+
+.pv-info b, .pv-info span { color: #fff; }

@@ -1,0 +1,37 @@
+# secrets and local config — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+# local runtime data (private evidence, recordings)
+services/inspection/var/
+var/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# node
+node_modules/
+dist/
+.vite/
+# os / editor
+.DS_Store
+.vercel/
+services/inspection/var-server.log
+services/inspection/var-dev/
+services/inspection/var-local*/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# third-party benchmark data (downloaded, not ours)
+benchmark/external/
+
+# generated demo output, backups, design scratch
+output/
+*.bak
+.superdesign/
+public/test/

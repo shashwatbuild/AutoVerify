@@ -1,0 +1,28 @@
+{
+  "version": "thresholds-2026.11.2",
+  "source": "SOP v2.4 sections 7 and 8; Build Plan section 6",
+  "lighting_min": 0.35,
+  "blur_max": 0.6,
+  "capture_age_max_hours": 72,
+  "dark_shot_aggregate": 6,
+  "idv_max_inr": 2500000,
+  "notes": {
+    "lighting_min": "Reshoot when lighting_score < 0.35 (strict).",
+    "blur_max": "Reshoot when blur_score > 0.60 (strict).",
+    "capture_age_max_hours": "Old-video signal when capture_to_upload_hours > 72 (strict).",
+    "dark_shot_aggregate": "Provisional: six or more DARK-tagged shots count as inadequate light for the whole recording. Handles rounded lighting 0.35 (INSP-71027). Owner sign-off pending.",
+    "idv_max_inr": "Exactly 25 lakh is inside the self-inspection limit.",
+    "frame": "UNCALIBRATED server-side per-shot thresholds. Calibrate on real iOS and Android footage before trusting them. Blur here is a per-shot hint, separate from the SOP case-level blur_score.",
+    "same_side": "UNCALIBRATED. Opposite-side shots (left/right, front/rear, mirrored corners) must not look alike: dHash distance <= 8 of 64, or compass headings less than 60 degrees apart, flags the later shot SAME_SIDE. Calibrate on real footage."
+  },
+  "frame": {
+    "luma_dark": 0.18,
+    "laplacian_var_blurry": 25.0,
+    "min_auto_hold_ms": 3500,
+    "min_recording_ms": 10000,
+    "plate_min_confidence": 0.6,
+    "plate_min_sharpness": 15.0,
+    "same_side_max_hamming": 8,
+    "same_side_min_heading_diff": 60
+  }
+}

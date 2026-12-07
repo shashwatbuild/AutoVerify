@@ -1,0 +1,11 @@
+{
+  "images": [
+    {
+      "path": "synthetic_left_door.png",
+      "sha256": "8e4ee1ac8116ca80a64e5576f12c1daf4eebcf3bc592d5a4c1708ab7b7b8ed1f",
+      "approved_by": "developer (generated, no personal data)",
+      "note": "Drawn placeholder for pipeline plumbing only. Not a real vehicle.",
+      "synthetic": true
+    }
+  ]
+}

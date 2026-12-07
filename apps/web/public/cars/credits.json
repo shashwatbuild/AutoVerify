@@ -1,0 +1,56 @@
+{
+ "i20": {
+  "file": "Hyundai i20 1.0 T-GDI (2021) (53463743972).jpg",
+  "author": "Charles from Port Chester, New York",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hyundai_i20_1.0_T-GDI_(2021)_(53463743972).jpg"
+ },
+ "creta": {
+  "file": "2021 Hyundai Creta SX(O) CRDi (India) front view.jpg",
+  "author": "Dairokkan9",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Creta_SX(O)_CRDi_(India)_front_view.jpg"
+ },
+ "swift": {
+  "file": "Maruti Suzuki Swift 2092.JPG",
+  "author": "Premnath Kudva",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Swift_2092.JPG"
+ },
+ "nexon": {
+  "file": "2023 Tata Nexon XZA+ front view.jpg",
+  "author": "Dairokkan9",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023_Tata_Nexon_XZA%2B_front_view.jpg"
+ },
+ "city": {
+  "file": "2019 Honda City E (Indonesia) front view.jpg",
+  "author": "Andra Febrian",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_Honda_City_E_(Indonesia)_front_view.jpg"
+ },
+ "seltos": {
+  "file": "White KIA Seltos (Front).jpg",
+  "author": "Benespit",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_KIA_Seltos_(Front).jpg"
+ },
+ "tiago": {
+  "file": "2022 Tata Tiago XZA+ front 20230512.jpg",
+  "author": "Dairokkan9",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2022_Tata_Tiago_XZA%2B_front_20230512.jpg"
+ },
+ "scorpio": {
+  "file": "2024 Mahindra Scorpio Z8L front.jpg",
+  "author": "LuvsMG481",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2024_Mahindra_Scorpio_Z8L_front.jpg"
+ },
+ "sonet": {
+  "file": "Rendered from the app's own Kia Sonet 3D model",
+  "author": "This project",
+  "license": "Own work",
+  "source": "/models/kia-sonet.glb"
+ }
+}

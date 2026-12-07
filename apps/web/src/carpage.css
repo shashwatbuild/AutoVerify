@@ -1,0 +1,52 @@
+/* "Found your car": a showroom stage, a clear title block, tidy details, one strong button. Light and dark. Loaded after topbar.css. */
+.g-app .g-screen .vehicle-intro { animation: g-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+.g-app .g-screen .vehicle-intro h1 { letter-spacing: -.035em; }
+
+/* the stage */
+.g-app .g-hero-stage { aspect-ratio: 16 / 11.5; border-radius: 30px; background: radial-gradient(70% 55% at 50% 52%, rgba(91, 155, 255, .16), transparent 70%), radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f1f4fa 55%, #e2e8f3 100%); box-shadow: 0 18px 44px rgba(22, 40, 80, .14), inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.g-app .g-hero-stage .g-studio-car { animation: g-carin .85s cubic-bezier(.2, .8, .2, 1) both, g-float 7s ease-in-out 1.2s infinite; }
+@keyframes g-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) {
+  .g-app .g-hero-stage { background: radial-gradient(70% 55% at 50% 50%, rgba(91, 155, 255, .26), transparent 72%), radial-gradient(120% 95% at 50% 0%, #2a3a55 0%, #18222f 52%, #0c1118 100%); box-shadow: 0 22px 50px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .07); }
+  .g-app .g-hero-stage::before { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .32)); }
+  .g-app .g-hero-stage::after { background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0)); }
+  .g-app .g-hero-stage .g-corners i { border-color: rgba(140, 180, 255, .55); }
+  .g-app .g-hero-stage .g-photo-chip { background: rgba(14, 22, 34, .82); color: #d8e6ff; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+}
+
+/* title block */
+.g-app .vehicle-model { display: flex; align-items: center; justify-content: space-between; gap: 14px; animation: g-rise .5s cubic-bezier(.2, .8, .2, 1) .12s both; }
+.g-app .vehicle-model > div { display: grid; gap: 6px; min-width: 0; }
+.g-app .vehicle-model > div > span { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.g-app .vehicle-model h2 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -.035em; }
+.g-app .vehicle-model .vm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; }
+.g-app .vm-chips em { font-style: normal; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: rgba(60, 100, 180, .09); color: #36507d; border: 1px solid rgba(60, 100, 180, .14); }
+.g-app .vm-chips i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
+.g-app .vm-badge { flex: none; width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; color: #3a63f0; background: linear-gradient(145deg, rgba(91, 155, 255, .18), rgba(58, 99, 240, .1)); border: 1px solid rgba(58, 99, 240, .16); }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .g-app .vm-chips em { background: rgba(255, 255, 255, .06); color: #c6d6f2; border-color: rgba(255, 255, 255, .1); } .g-app .vm-badge { color: #9dbdff; background: rgba(91, 155, 255, .14); border-color: rgba(140, 180, 255, .2); } }
+
+/* details */
+.g-app .g-card.g-rows { padding: 6px 18px; border-radius: 24px; }
+.g-app .g-card.g-rows > div { padding: 15px 0; align-items: center; }
+.g-app .g-card.g-rows dt { display: inline-flex; align-items: center; gap: 12px; }
+.g-app .row-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #3a63f0; background: rgba(58, 99, 240, .1); flex: none; }
+.g-app .g-card.g-rows dd { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .g-app .row-ico { color: #9dbdff; background: rgba(91, 155, 255, .14); } }
+
+/* the note, as a soft card */
+.g-app .g-note { padding: 14px 16px; border-radius: 18px; background: rgba(58, 99, 240, .08); color: var(--mute); gap: 12px; align-items: center; line-height: 1.4; }
+.g-app .g-note svg { width: 20px; height: 20px; padding: 0; flex: none; color: #3a63f0; }
+@media (prefers-color-scheme: dark) and (prefers-color-scheme: light) { .g-app .g-note { background: rgba(91, 155, 255, .1); } .g-app .g-note svg { color: #9dbdff; } }
+
+/* the button: one clear action */
+.g-app .g-foot { animation: g-rise .5s cubic-bezier(.2, .8, .2, 1) .3s both; }
+.g-app .g-foot .g-btn:not(.ghost) { height: 58px; border-radius: 18px; color: #fff; font-weight: 600; background: linear-gradient(135deg, #5b9bff 0%, #3a63f0 100%); box-shadow: 0 10px 24px rgba(58, 99, 240, .34), inset 0 1px 0 rgba(255, 255, 255, .3); gap: 10px; }
+.g-app .g-foot .g-btn:not(.ghost):active { transform: scale(.985); box-shadow: 0 5px 14px rgba(58, 99, 240, .3); }
+.g-app .g-foot .g-btn:not(.ghost) svg { transition: transform .2s; } .g-app .g-foot .g-btn:not(.ghost):hover svg { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .g-app .g-hero-stage .g-studio-car { animation: none; } }
+
+/* the brand car mark: a little shorter, drawn from pre-sized images so the thin lines stay crisp */
+.g-app .ai-inspector-mark { width: 84px; height: 28px; }
+.g-app .ai-inspector-mark > .brand-ai-spark { right: -6px; top: -2px; width: 15px; height: 15px; }
+.g-app .car-emblem-source { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+@media (max-width: 360px) { .g-app .ai-inspector-mark { width: 74px; height: 25px; } }
