@@ -148,15 +148,18 @@ flowchart LR
 
 ## 🧊 The car in 3D
 
-Before any real photo, the customer scrolls and the camera glides round a 3D car through all **12 views**, each with one plain instruction. It teaches where to stand.
+<table>
+<tr>
+<td align="center" width="50%"><img src="media/3d-scan.gif" width="300" alt="The camera gliding round the 3D car through 12 views"><br><b>Learn the walk</b></td>
+<td align="center" width="50%"><img src="media/3d-result.gif" width="300" alt="The camera flying to each possible damage mark"><br><b>See what the AI flagged</b></td>
+</tr>
+<tr>
+<td valign="top">Scroll, and the camera glides through all <b>12 views</b>, each with one plain instruction. It shows the customer where to stand before the first photo.</td>
+<td valign="top">Possible damage is pinned on the same car. Tap a mark and the camera flies to it. A reviewer confirms every one.</td>
+</tr>
+</table>
 
-<img src="media/3d-views.png" width="100%" alt="The 3D car at each of the 12 check points">
-
-After the AI check, possible damage is pinned on the same car. Tap a mark and the camera flies to it.
-
-<img src="media/3d-result.png" width="100%" alt="Possible damage marked on the 3D car">
-
-<sub>The marks above are sample findings. They show roughly where, and a reviewer confirms every one.</sub>
+<sub>The damage marks shown are sample findings, placed roughly.</sub>
 
 ### 🧑‍⚖️ The reviewer desk
 
