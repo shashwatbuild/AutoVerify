@@ -17,11 +17,13 @@
 ![Three.js](https://img.shields.io/badge/Three.js-3D%20car-000000?logo=threedotjs&logoColor=white)
 ![Rules](https://img.shields.io/badge/Decisions-rules%2C%20not%20a%20model-17a673)
 
-[😩 Problem](#-the-problem) · [📊 How big](#-how-big-is-it-for-the-business) · [💡 What we built](#-what-we-built) · [📱 Screens](#-a-quick-look) · [🧠 AI](#-ai-inside-autoverify) · [🏗️ Tech](#%EF%B8%8F-how-it-is-built) · [🧪 Proof](#-what-is-proven-and-what-is-not) · [🚀 Next](#-what-comes-next)
+[😩 Problem](#-the-problem) · [📊 How big](#-how-big-is-it-for-the-business) · [💡 What we built](#-what-we-built) · [📱 Screens](#-a-quick-look) · [🧊 3D](#-the-car-in-3d) · [🧹 Preprocessing](#-before-the-model-sees-a-photo) · [🧠 AI](#-ai-inside-autoverify) · [🏗️ Tech](#%EF%B8%8F-how-it-is-built) · [🧪 Proof](#-what-is-proven-and-what-is-not) · [🚀 Next](#-what-comes-next)
 
 <br>
 
-<img src="media/journey.gif" width="300" alt="The AutoVerify customer journey">
+<img src="media/demo.gif" width="320" alt="The demo: checklist, route, 3D scan round the car and the AI result">
+
+<sub>The demo walk-through: checklist, route, a 3D scan round the car, then possible damage marked on it. No photos needed. Findings shown are samples.</sub>
 
 </div>
 
@@ -131,18 +133,30 @@ flowchart LR
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="media/home.png" width="200" alt="Home"><br><b>Home</b></td>
-<td align="center" width="25%"><img src="media/rc.png" width="200" alt="Photo of the RC"><br><b>Photo of the RC</b></td>
-<td align="center" width="25%"><img src="media/found.png" width="200" alt="Car found"><br><b>Car found</b></td>
-<td align="center" width="25%"><img src="media/checklist.png" width="200" alt="Before you start"><br><b>Before you start</b></td>
+<td align="center" width="25%"><img src="media/home.png" width="210" alt="Home"><br><b>Home</b></td>
+<td align="center" width="25%"><img src="media/rc.png" width="210" alt="Photo of the RC"><br><b>Photo of the RC</b></td>
+<td align="center" width="25%"><img src="media/found.png" width="210" alt="Car found"><br><b>Car found</b></td>
+<td align="center" width="25%"><img src="media/checklist.png" width="210" alt="Before you start"><br><b>Before you start</b></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="media/route.png" width="200" alt="Route round the car"><br><b>Route round the car</b></td>
-<td align="center" width="25%"><img src="media/views_list.png" width="200" alt="The 12 views"><br><b>The 12 views</b></td>
-<td align="center" width="25%"><img src="media/camera.png" width="200" alt="Guided camera"><br><b>Guided camera</b></td>
-<td align="center" width="25%"><img src="media/night.png" width="200" alt="Daylight check"><br><b>Daylight check</b></td>
+<td align="center" width="25%"><img src="media/route.png" width="210" alt="Route round the car"><br><b>Route round the car</b></td>
+<td align="center" width="25%"><img src="media/views_list.png" width="210" alt="The 12 views"><br><b>The 12 views</b></td>
+<td align="center" width="25%"><img src="media/camera.png" width="210" alt="Guided camera"><br><b>Guided camera</b></td>
+<td align="center" width="25%"><img src="media/night.png" width="210" alt="Daylight check"><br><b>Daylight check</b></td>
 </tr>
 </table>
+
+## 🧊 The car in 3D
+
+Before any real photo, the customer scrolls and the camera glides round a 3D car through all **12 views**, each with one plain instruction. It teaches where to stand.
+
+<img src="media/3d-views.png" width="100%" alt="The 3D car at each of the 12 check points">
+
+After the AI check, possible damage is pinned on the same car. Tap a mark and the camera flies to it.
+
+<img src="media/3d-result.png" width="100%" alt="Possible damage marked on the 3D car">
+
+<sub>The marks above are sample findings. They show roughly where, and a reviewer confirms every one.</sub>
 
 ### 🧑‍⚖️ The reviewer desk
 
@@ -155,6 +169,49 @@ flowchart LR
 </table>
 
 <sub>All screens use demo data.</sub>
+
+## 🧹 Before the model sees a photo
+
+A damage model is only as good as its input. Every photo goes through these steps in order.
+
+```mermaid
+flowchart LR
+  A[Photo] --> B[1. Quality gate<br/>light and sharpness] --> C[2. Car gate<br/>YOLO11n]
+  C --> D[3. Prepare<br/>rotate, resize, scale] --> E[4. Optional clean-up] --> F[5. YOLO11m<br/>damage model] --> G[6. Filter<br/>the boxes]
+```
+
+| Step | What happens | Why |
+|---|---|---|
+| **1. Quality gate** | Brightness, sharpness (Laplacian variance) and blown-out highlights are measured. A dark or failed view is not sent to the damage model | A bad photo must never read as "no damage" |
+| **2. Car gate** | A small YOLO11n checks there is a car in the photo and turns sideways shots upright | Stops boxes on notebooks and walls |
+| **3. Prepare** | EXIF rotation, RGB, letterbox to 640×640 (bilinear, grey padding), pixels scaled to 0 to 1 | The exact input the model expects |
+| **4. Clean-up** (off by default) | Denoise, white balance, exposure (gamma), local contrast (CLAHE), mild sharpening. Each runs only if the photo needs it | Helps dull, dark and noisy photos |
+| **5. Model** | YOLO11m on ONNX Runtime: dent, scratch, crack, shattered glass, broken lamp, flat tyre | Returns boxes, never a decision |
+| **6. Filter** | Confidence 0.70 or more, overlapping boxes of one type merged (NMS 0.45), and in guided scans boxes off the car are dropped | Fewer false marks |
+
+<img src="media/preprocess.jpg" width="100%" alt="A dull photo before and after the clean-up">
+
+<sub>An illustration on the demo car: poor light simulated in code, then passed through the real clean-up function.</sub>
+
+**Rules we kept**
+
+- The original photo is never replaced. The cleaned copy is an extra input, and boxes from both are merged.
+- No super-resolution and no generative repair. They can invent texture that looks like damage.
+
+**Does the clean-up help? A little.** Measured on 760 labelled photos, share of damage found at confidence 0.70:
+
+| Photo condition | Original only | Original + cleaned |
+|---|:--:|:--:|
+| Dull | 3.1% | **4.3%** |
+| Dark | 2.9% | **4.2%** |
+| Noisy | 0.4% | **1.5%** |
+| Normal | 3.7% | 3.8% |
+
+Box precision fell by 1 to 3 points and blurry photos gained little, so it stays **off by default**. Gamma or CLAHE alone gave no benefit. The poor conditions were made in code, so real phone photos may differ. The numbers are low across the board: **the model is the limit, not the preprocessing.**
+
+Two more recall options exist, also off by default: scanning four overlapping tiles so thin scratches get more pixels, and scanning a mirrored copy.
+
+<sub>Code: <code>app/checks.py</code>, <code>app/vision/carcheck.py</code>, <code>app/vision/enhance.py</code>, <code>app/vision/panelpilot.py</code>, <code>evaluation/preprocess_eval.py</code></sub>
 
 ## 🧠 AI inside AutoVerify
 
@@ -234,8 +291,6 @@ flowchart TB
 
 ## 🧪 What is proven, and what is not
 
-We would rather be honest than impressive.
-
 | ✅ Tested | Result |
 |---|---|
 | Decision logic on 420 synthetic cases, written descriptions only | **408 of 420 correct (97.1%)**, and no case that should be rejected was approved |
@@ -283,7 +338,7 @@ npm install
 npm run dev
 ```
 
-Open `https://localhost:5173/demo`. The browser warns once about the local certificate.
+Open `https://localhost:5173/demo` for the full walk-through. The browser warns once about the local certificate. On a phone-sized screen, `/scan-demo` shows only the 3D scan and `/scan-demo?real=1` the 3D result.
 
 **Not included in this repository:** model weights (`infra/download_damage_model.py` fetches the damage model), the 3D car model (add your own at `apps/web/public/models/kia-sonet.glb`) and the case study data pack, so tests that read that pack do not run here.
 

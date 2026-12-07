@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoVerify · iPhone preview</title>
+<style>
+  body{margin:0;height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 38%,#24252a,#0c0d10 72%);font-family:-apple-system,system-ui,sans-serif}
+  /* thin titanium rail (3px) + even black bezel (5px); the screen stays 393x852 */
+  .phone{position:absolute;left:50%;top:50%;width:393px;height:852px;padding:8px;border-radius:63px;
+    translate:-50% -50%;scale:var(--s,1);
+    background:linear-gradient(135deg,#d9d7d2,#77756f 14%,#aeaba5 38%,#5d5b57 64%,#9b9892 86%,#e2e0db);
+    box-shadow:0 0 0 .5px #00000080,0 40px 70px -28px #000d,0 12px 30px -12px #0009}
+  .phone::before{content:"";position:absolute;inset:3px;border-radius:60px;background:#050506;box-shadow:0 0 0 .5px #000}
+  .screen{position:relative;width:100%;height:100%;border-radius:55px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .status{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 46px;color:var(--ink,#111114);font-size:17px;font-weight:600;position:relative;z-index:1;pointer-events:none}
+  .island{z-index:2;position:absolute;top:11px;left:50%;translate:-50%;width:120px;height:34px;border-radius:17px;background:#000}
+  .island::after{content:"";position:absolute;right:12px;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3a66,#05070d 70%)}
+  iframe{border:0;flex:1;width:100%;min-height:0;display:block}
+  .home{height:26px;flex:none;display:grid;place-items:center;position:relative;z-index:1;pointer-events:none}
+  .home::after{content:"";width:140px;height:5px;border-radius:3px;background:var(--ink,#111114)}
+  .btn{position:absolute;width:2.5px;background:linear-gradient(180deg,#c9c6c0,#6a6862 20%,#8f8c86 80%,#c9c6c0);border-radius:1px}
+</style>
+<div class="phone">
+  <i class="btn" style="left:-2px;top:160px;height:34px"></i>
+  <i class="btn" style="left:-2px;top:224px;height:66px"></i>
+  <i class="btn" style="left:-2px;top:304px;height:66px"></i>
+  <i class="btn" style="right:-2px;top:260px;height:102px"></i>
+  <div class="screen">
+    <div class="status"><span id="time">9:41</span>
+      <svg width="76" height="14" viewBox="0 0 76 14" fill="currentColor"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3zM32 13l-3-3.500a4.500 4.500 0 016 0zM26 6.500a9 9 0 0112 0l-2 2.300a6 6 0 00-8 0zM23 3a14 14 0 0118 0l-1.600 2a11.500 11.500 0 00-14.800 0z"/><rect x="48.500" y="1.500" width="23" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.500" y="3.500" width="19" height="7" rx="2"/><path d="M73 5v4a2.300 2.300 0 000-4z" opacity=".4"/></svg>
+    </div>
+    <div class="island"></div>
+    <iframe title="AutoVerify" allow="camera;microphone;autoplay;accelerometer;gyroscope"></iframe>
+    <div class="home"></div>
+  </div>
+</div>
+<script>
+  const fit=()=>document.documentElement.style.setProperty('--s',Math.min(1,(innerHeight-32)/868,(innerWidth-32)/413));
+  const tick=()=>time.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
+  addEventListener('resize',fit);fit();tick();setInterval(tick,10000);
+  const screenEl=document.querySelector('.screen'), frame=document.querySelector('iframe');
+  // the address keeps the current screen (#/demo), so a refresh reopens the same one inside the phone
+  const safePath=(p)=>p&&!p.startsWith('/iphone.html')?p:'/demo';
+  frame.src=safePath(location.hash.startsWith('#/')&&!location.hash.startsWith('#//')?location.hash.slice(1):'/demo');
+  // the status bar and home area take the app's own background colour
+  setInterval(()=>{
+    const d=frame.contentDocument; if(!d||!d.body)return;
+    const at=d.location.pathname+d.location.search; if(at.startsWith('/')&&!at.startsWith('/iphone.html')&&location.hash!=='#'+at)history.replaceState(null,'','#'+at);
+    const bg=[d.body,d.documentElement].map(e=>getComputedStyle(e).backgroundColor).find(c=>c!=='rgba(0, 0, 0, 0)'); if(!bg)return;
+    const [r,g,b]=bg.match(/[\d.]+/g).map(Number);
+    screenEl.style.background=bg; screenEl.style.setProperty('--ink',r+g+b>382?'#111114':'#fff');
+  },300);
+</script>
